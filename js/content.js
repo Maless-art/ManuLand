@@ -2,6 +2,7 @@ export const categories = [
  {id:'colors',es:'Colores',en:'Colors',icon:'🎨',theme:'pink'},
  {id:'shapes',es:'Formas',en:'Shapes',icon:'🧩',theme:'purple'},
  {id:'numbers',es:'Números',en:'Numbers',icon:'🔢',theme:'blue'},
+ {id:'letters',es:'Abecedario',en:'Alphabet',icon:'🔤',theme:'orange'},
  {id:'mixed',es:'Todo mezclado',en:'Mixed',icon:'🌈',theme:'green'}
 ];
 export const modes = [
@@ -10,10 +11,10 @@ export const modes = [
  {id:'challenge',es:'Desafío',en:'Challenge',icon:'🏆',theme:'orange'}
 ];
 export async function loadContent(){
- const [colors,shapes,numbers] = await Promise.all(['colors','shapes','numbers'].map(async k=>{
+ const [colors,shapes,numbers,letters] = await Promise.all(['colors','shapes','numbers','letters'].map(async k=>{
   const res=await fetch('./data/'+k+'.json'); if(!res.ok)throw Error(k); return res.json();
  }));
- return {colors,shapes,numbers};
+ return {colors,shapes,numbers,letters};
 }
 const esSmall=['cero','uno','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez','once','doce','trece','catorce','quince','dieciséis','diecisiete','dieciocho','diecinueve','veinte','veintiuno','veintidós','veintitrés','veinticuatro','veinticinco','veintiséis','veintisiete','veintiocho','veintinueve'];
 const enSmall=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'];

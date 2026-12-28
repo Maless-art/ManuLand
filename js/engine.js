@@ -9,14 +9,23 @@ function choose(items,state,lang,mode,rng,exclude){
  const weights=actual.map(x=>weight(state,x.key,lang,mode));let n=rng()*weights.reduce((a,b)=>a+b,0);
  for(let i=0;i<actual.length;i++){n-=weights[i];if(n<0)return actual[i]}return actual.at(-1);
 }
-export function catalog(content,max){return [...content.colors.map(x=>({...x,key:'colors:'+x.id,category:'colors'})),...content.shapes.map(x=>({...x,key:'shapes:'+x.id,category:'shapes'})),...numberItems(max).map(x=>({...x,key:'numbers:'+x.id,category:'numbers'}))]}
-function simpleOption(x){return x.category==='colors'?{id:x.key,type:'color',color:x.hex,es:x.es,en:x.en}:x.category==='shapes'?{id:x.key,type:'shape',shape:x.id,color:'#4984ed',es:x.es,en:x.en}:{id:x.key,type:'number',value:x.value,es:x.es,en:x.en}}
+export function catalog(content,max,lang="bi"){return [...content.colors.map(x=>({...x,key:'colors:'+x.id,category:'colors'})),...content.shapes.map(x=>({...x,key:'shapes:'+x.id,category:'shapes'})),...numberItems(max).map(x=>({...x,key:'numbers:'+x.id,category:'numbers'})),...content.letters.filter(x=>lang!=='en'||!x.spanishOnly).map(x=>({...x,key:'letters:'+x.id,category:'letters'}))]}
+function simpleOption(x){if(x.category==='letters')return {id:x.key,type:'letter',letter:x.letter,es:x.es,en:x.en};return x.category==='colors'?{id:x.key,type:'color',color:x.hex,es:x.es,en:x.en}:x.category==='shapes'?{id:x.key,type:'shape',shape:x.id,color:'#4984ed',es:x.es,en:x.en}:{id:x.key,type:'number',value:x.value,es:x.es,en:x.en}}
 export function createQuestion({content,state,mode,category,lang=state.settings.lang,rng=Math.random,previous=null}){
- const items=catalog(content,state.settings.max), count=Math.max(2,Math.min(6,state.settings.options));
+ const items=catalog(content,state.settings.max,lang), count=Math.max(2,Math.min(6,state.settings.options));
  const pool=items.filter(x=>category==='mixed'||x.category===category);
  const target=choose(pool,state,lang,mode,rng,previous?.concepts[0]);
  let prompt,options,answer,concepts=[target.key],kind='identify';
- if(mode==='challenge' && (category==='colors'||category==='shapes'||category==='mixed'&&target.category!=='numbers')){
+ if(target.category==='letters'){
+  const peers=items.filter(x=>x.category==='letters'&&x.key!==target.key);
+  const lower=mode==='challenge';
+  const make=x=>({...simpleOption(x),letter:lower?x.letter.toLocaleLowerCase('es'):x.letter});
+  options=shuffle([make(target),...shuffle(peers,rng).slice(0,count-1).map(make)],rng);
+  answer=target.key;
+  const en=target.spanishOnly?'Spanish letter N with a tilde':'letter '+target.letter;
+  prompt=lower?{es:'¡Encuentra la '+target.es+' minúscula!',en:'Find the lowercase '+en+'!'}:{es:'¡Encuentra la letra '+target.es+'!',en:'Find the '+en+'!'};
+  kind=lower?'letter-case':'letter-identify';
+ }else if(mode==='challenge' && ['colors','shapes'].includes(target.category)){
   const c=target.category==='colors'?target:pick(content.colors,rng),s=target.category==='shapes'?target:pick(content.shapes,rng);
   concepts=[target.key,...[('colors:'+c.id),('shapes:'+s.id)].filter(k=>k!==target.key)];
   const all=content.colors.flatMap(color=>content.shapes.map(shape=>({id:color.id+'-'+shape.id,type:'shape',shape:shape.id,color:color.hex,es:shape.es+' '+colorAdjective(color,shape),en:color.en+' '+shape.en})));
