@@ -1,6 +1,6 @@
-# ManuLand v0.3.0-preview.1
+# ManuLand v0.3.0-preview.3
 
-Prototipo educativo bilingüe creado para Manuelito. Aplicación web estática, sin backend, cuentas, publicidad ni dependencias de producción. Esta versión previa integra nombres de colores con voces Beatriz y Belle B de ElevenLabs.
+Prototipo educativo bilingüe creado para Manuelito. Aplicación web estática, sin backend, cuentas, publicidad ni dependencias de producción. Esta versión previa integra nombres de colores, formas y números 1–20 con voces Beatriz y Belle B de ElevenLabs.
 
 ## Publicar en GitHub y Vercel
 
@@ -49,15 +49,17 @@ Instalar en iPhone/iPad: Safari → Compartir → Añadir a pantalla de inicio. 
 - `js/voice-bank.js`: índice generado desde el manifiesto.
 - `js/audio.js`: reproducción íntegra de MP3, precarga bajo demanda, cancelación al cambiar de pantalla y pausa de 900 ms entre idiomas. Busca frases completas; no recorta ni concatena palabras.
 - `assets/audio/es/colors/` y `assets/audio/en/colors/`: 13 MP3 por idioma.
-- Agregar nuevas grabaciones en `assets/audio/{es,en}/{shapes,numbers,letters,phrases}/` y actualizar el manifiesto con la frase exacta que solicita el juego (minúsculas, sin puntuación, guiones convertidos a espacios).
+- `assets/audio/es/shapes/` y `assets/audio/en/shapes/`: 10 MP3 por idioma.
+- `assets/audio/es/numbers/` y `assets/audio/en/numbers/`: 20 MP3 por idioma.
+- Agregar nuevas grabaciones en `assets/audio/{es,en}/{numbers,letters,phrases}/` y actualizar el manifiesto con la frase exacta que solicita el juego (minúsculas, sin puntuación, guiones convertidos a espacios).
 - Ejecutar `node scripts/update-cache.mjs`: valida rutas, regenera banco y caché offline a partir de la versión en package.json. Cambiar también la etiqueta de versión en app.js al publicar.
 - Conservar IDs de conceptos y la clave localStorage `manuland.v1` para mantener el historial. Números son ampliables hasta 100 con los límites actuales; nuevas categorías deben registrar catálogo, representación y generación de preguntas.
 
 ## Estado de esta versión previa
 
 **Este ZIP es una prueba de integración, no la versión v0.3.0 final.**
-Incluye los nombres de los 13 colores en ambos idiomas (26 grabaciones). El resto de vocabulario, instrucciones completas para los modos de preguntas y mensajes de ánimo todavía no tienen archivos naturales.
-- En modo Aprender > Colores se reproduce Beatriz (ES) y Belle B (EN) según el idioma seleccionado.
+Incluye los nombres de los 13 colores, 10 figuras y números 1–20 en ambos idiomas (86 grabaciones). Los números mayores de 20 mantienen su funcionalidad visual, pero sus voces naturales están pendientes. El resto de vocabulario, instrucciones completas para los modos de preguntas y mensajes de ánimo todavía no tienen archivos naturales.
+- En modo Aprender > Colores, Aprender > Formas y Aprender > Números (1–20) se reproduce Beatriz (ES) y Belle B (EN) según el idioma seleccionado.
 - Los demás modos y categorías mantienen sus funciones visuales y estadísticas.
 - Por defecto no se habla cuando no existe MP3; para jugar usando instrucciones habladas mientras se completan las grabaciones, activar el respaldo del dispositivo en el panel parental. Puede sonar robótico.
 - No usa ElevenLabs durante el juego ni requiere clave API; solo reproduce los archivos locales precargados por el Service Worker.
@@ -67,4 +69,4 @@ Incluye los nombres de los 13 colores en ambos idiomas (26 grabaciones). El rest
 ## Pruebas
 
 `npm test` ejecuta pruebas del catálogo, estadísticas, UI simulada, reproducibilidad de rutas, orden de audio, pausa/cancelación, respaldo y precaché.
-Los 26 MP3 se decodificaron íntegramente mediante FFmpeg; esto no valida auditivamente cada pronunciación. El entorno no pudo iniciar Chromium (falta el ejecutable), así que las pruebas reales de navegador, audio perceptivo, instalación y offline en dispositivos quedan pendientes.
+Los 86 MP3 se decodificaron íntegramente mediante FFmpeg; esto no valida auditivamente cada pronunciación. El entorno no pudo iniciar Chromium (falta el ejecutable), así que las pruebas reales de navegador, audio perceptivo, instalación y offline en dispositivos quedan pendientes.

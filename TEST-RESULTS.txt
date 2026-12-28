@@ -1,19 +1,19 @@
 npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
 
-> manuland@0.3.0-preview.1 test
+> manuland@0.3.0-preview.3 test
 > node --test tests/*.test.js
 
-✔ exact phrase only, with normalization; never cuts or concatenates (1.553016ms)
-✔ all 26 unique full-color files and correct language paths (4.138163ms)
-✔ full file playback in ES/EN, measured gap, cancellation and optional fallback (2776.134552ms)
-✔ catálogo ampliable y nombres (3.119732ms)
-✔ preguntas únicas y válidas en todas las combinaciones (145.082834ms)
-✔ intentos, primer acierto, abandono, idioma y duplicados (1.12374ms)
-✔ precisión y pesos adaptativos (0.451699ms)
-✔ localStorage round trip (0.318049ms)
-✔ abecedario: 27 letras en español y bilingüe, 26 en inglés; ejercicios de mayúsculas y minúsculas (12.64054ms)
-✔ Service Worker: precache, limpieza selectiva, fallback offline (6.461128ms)
-✔ UI state transitions with simulated DOM, audio and storage (2888.486446ms)
+✔ exact phrase only, with normalization; never cuts or concatenates (1.729341ms)
+✔ all 86 unique color, shape and number files and correct language paths (2.166549ms)
+✔ full file playback in ES/EN, measured gap, cancellation and optional fallback (4594.040178ms)
+✔ catálogo ampliable y nombres (2.859721ms)
+✔ preguntas únicas y válidas en todas las combinaciones (152.677783ms)
+✔ intentos, primer acierto, abandono, idioma y duplicados (0.815497ms)
+✔ precisión y pesos adaptativos (0.373452ms)
+✔ localStorage round trip (0.258909ms)
+✔ abecedario: 27 letras en español y bilingüe, 26 en inglés; ejercicios de mayúsculas y minúsculas (13.982442ms)
+✔ Service Worker: precache, limpieza selectiva, fallback offline (6.600669ms)
+✔ UI state transitions with simulated DOM, audio and storage (2887.030718ms)
 ℹ tests 11
 ℹ suites 0
 ℹ pass 11
@@ -21,8 +21,12 @@ npm warn Unknown env config "http-proxy". This will stop working in the next maj
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 3088.785559
+ℹ duration_ms 4755.613872
+npm notice
+npm notice New major version of npm available! 11.21.3 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
 
-PASS: 26 unique complete MP3 files decoded, all served matching bytes over local HTTP.
-NOT RUN: native browser E2E (Chromium executable missing).
-PENDING: human listening; physical device installation and offline playback.
+PASS: 86 unique complete MP3 files decoded and served matching bytes over local HTTP. 46 previous color/shape files unchanged. Core engine, progress, audio and CSS unchanged.
+NOT RUN: actual browser/physical device E2E and auditory pronunciation checks.
