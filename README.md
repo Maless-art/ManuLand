@@ -1,4 +1,4 @@
-# ManuLand v0.1.0
+# ManuLand v0.1.1
 
 Prototipo educativo bilingüe creado para Manuelito. Aplicación web estática, sin backend, cuentas, publicidad ni dependencias de producción. El contenido inicial y la apariencia son provisionales.
 
@@ -21,9 +21,10 @@ Instalar en iPhone/iPad: Safari → Compartir → Añadir a pantalla de inicio. 
 
 ## Juego
 
-- 13 colores, 10 figuras y números 1–20 por defecto. El panel parental permite 1–10, 20, 30, 40, 50 y 100.
+- 13 colores, 10 figuras, abecedario y números 1–20 por defecto. El panel parental permite 1–10, 20, 30, 40, 50 y 100.
 - Aprender: tocar tarjetas y escuchar palabras; páginas de seis elementos.
 - Practicar: identificar un color, figura o numeral; respuestas aleatorias sin pistas textuales sobre los botones.
+- Abecedario: 27 letras en español/bilingüe y 26 en inglés. Aprender presenta mayúsculas y minúsculas juntas; Practicar pide identificar la mayúscula; Desafío pide identificar la minúscula. En bilingüe, Ñ se pronuncia en español y se explica en inglés que pertenece al abecedario español. La Ñ no aparece como pregunta ni distractor en modalidad solo inglés.
 - Desafío: seleccionar una combinación de color + figura, o el grupo de figuras con la cantidad solicitada. El mundo mixto alterna los tipos de preguntas.
 - Idioma: botón 🌎 ES + EN / ES / EN (cambia entre los tres). El modo bilingüe dice primero español y después inglés mediante las voces del dispositivo. El idioma se fija durante una pregunta para preservar la interpretación estadística. Se cambia desde el menú o panel parental.
 - Altavoz junto a la pregunta: repetir; altavoz de cabecera: activar/desactivar voz.
@@ -52,6 +53,7 @@ css/styles.css              Diseño responsive
 data/colors.json            Colores: id, nombres y hex
 data/shapes.json            Formas: id, traducciones y género
 data/numbers.json           Rangos configurables
+data/letters.json           Letras y nombres bilingües
 js/content.js               Catálogo, traducciones y nombres numéricos
 js/engine.js                Generador y tipos de preguntas
 js/progress.js              Persistencia, métricas y selección adaptativa
@@ -62,6 +64,10 @@ tests/                      Pruebas unitarias e integración
 ```
 
 Los archivos de datos se pueden ampliar sin sustituir el motor. Conservar IDs de conceptos existentes para no desconectar el historial. Para agregar colores, editar colors.json; para figuras nuevas, añadir el registro y su estilo CSS. Para una nueva categoría, registrar la categoría y su catálogo, definir su renderizado y, si necesita una mecánica especial, añadir su generador; el sistema de intentos y adaptación es común. Los números se generan dinámicamente hasta 100; para superar 100 será necesario ampliar numberWords y los límites en data/numbers.json. Subir el número máximo no requiere editar código si es <= 100. Para cada versión, modificar CACHE en sw.js y el texto de versión y revisar ASSETS si se incorporan recursos.
+
+## Actualización desde 0.1.0
+
+Sustituir todos los archivos de la raíz y desplegar en el mismo proyecto/dominio. Se mantiene la clave localStorage, por lo que el progreso anterior se conserva en el mismo navegador/origen si no se borran los datos. Tras desplegar, cerrar y volver a abrir la PWA, o recargar nuevamente si aún aparece v0.1.0.
 
 ## Pruebas y limitaciones
 

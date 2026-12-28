@@ -1,0 +1,16 @@
+✔ catálogo ampliable y nombres (4.092937ms)
+✔ preguntas únicas y válidas en todas las combinaciones (257.679103ms)
+✔ intentos, primer acierto, abandono, idioma y duplicados (1.130163ms)
+✔ precisión y pesos adaptativos (0.346212ms)
+✔ localStorage round trip (0.499409ms)
+✔ abecedario: 27 letras en español y bilingüe, 26 en inglés; ejercicios de mayúsculas y minúsculas (22.533152ms)
+✔ Service Worker: precache, limpieza selectiva, fallback offline (7.189344ms)
+✔ UI state transitions with simulated DOM, audio and storage (34.896318ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 519.578547
