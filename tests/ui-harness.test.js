@@ -27,4 +27,13 @@ test('UI state transitions with simulated DOM, audio and storage',async()=>{
  click('home');click('parents');assert.match(root.innerHTML,/83%/);assert.match(root.innerHTML,/80%/);
  change('max','50');change('options','6');click('home');click('mode','challenge');click('world','shapes');assert.equal(count(),6);assert.match(root.innerHTML,/Find the/);
  click('home');assert.equal(JSON.parse(stored.get('manuland.v1')).settings.max,50);
+ click('mode','learn');assert.match(root.innerHTML,/Abecedario \/ Alphabet/);click('world','letters');
+ assert.match(root.innerHTML,/letter-art/);assert.match(root.innerHTML,/letters:A/);
+ click('learn-item','letters:A');assert.deepEqual(spoken.slice(-2),[['Letra a','es-PA'],['Letter A','en-US']]);
+ click('next-page');click('next-page');assert.match(root.innerHTML,/letters:Ñ/);
+ click('learn-item','letters:Ñ');assert.deepEqual(spoken.slice(-2),[['Letra eñe','es-PA'],['This letter belongs to the Spanish alphabet.','en-US']]);
+ click('language');click('language');click('next-page');click('next-page');assert.doesNotMatch(root.innerHTML,/letters:Ñ/);
+ click('home');click('mode','challenge');click('world','letters');assert.match(root.innerHTML,/lowercase/);
+ click('home');click('parents');assert.match(root.innerHTML,/Abecedario/);
+ 
 });
