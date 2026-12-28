@@ -12,8 +12,8 @@ await page.goto('http://localhost:8765');await page.locator('[data-action=mode]'
 await page.screenshot({path:'/tmp/manuland-home.png'});
 const click=(action,id)=>page.locator('[data-action="'+action+'"]'+(id?'[data-id="'+id+'"]':'')).click();
 page.once('dialog',d=>d.accept('15'));await click('parents');await page.locator('[data-setting=deviceFallback]').check();await click('home');await click('mode','learn');await click('world','numbers');assert.equal(await page.locator('.learn-card').count(),6);
-await click('learn-item','numbers:1');await page.waitForTimeout(1050);
-assert.deepEqual((await page.evaluate(()=>window.__spoken.slice(-2))).map(x=>x.lang),['es-PA','en-US']);
+await click('learn-item','numbers:1');await page.waitForTimeout(500);
+assert.deepEqual(await page.evaluate(()=>window.__spoken),[]); // number one now uses natural recordings, not TTS
 await click('next-page');assert.ok(await page.locator('[data-id="numbers:7"]').count());await click('home');
 await click('mode','challenge');await click('world','shapes');await page.waitForTimeout(100);
 assert.equal(await page.locator('.quiz-card').count(),4);await page.screenshot({path:'/tmp/manuland-play.png'});

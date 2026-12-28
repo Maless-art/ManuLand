@@ -3,7 +3,10 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {resolveClip,normalizeSpeech,speak,stopVoice,LANGUAGE_PAUSE_MS} from '../js/audio.js';
 import {voiceBank} from '../js/voice-bank.js';
+import {numberItems} from '../js/content.js';
+const numbers=numberItems(20);
 const colors=JSON.parse(fs.readFileSync(new URL('../data/colors.json',import.meta.url)));
+const shapes=JSON.parse(fs.readFileSync(new URL('../data/shapes.json',import.meta.url)));
 test('exact phrase only, with normalization; never cuts or concatenates',()=>{
  assert.equal(normalizeSpeech(' ¡Letra Ñ! '),'letra ñ');
  assert.equal(resolveClip('¡Rojo!',voiceBank.es).url,'./assets/audio/es/colors/red.mp3');
@@ -11,18 +14,18 @@ test('exact phrase only, with normalization; never cuts or concatenates',()=>{
  assert.equal(resolveClip('Thirty-one',{'thirty one':'full'}),'full');
  assert.equal(resolveClip('Thirty-one',{'thirty':'a','one':'b'}),null);
 });
-test('all 26 unique full-color files and correct language paths',()=>{
+test('all 86 unique color, shape and number files and correct language paths',()=>{
  const urls=new Set();
  for(const lang of ['es','en']){
-  assert.equal(Object.keys(voiceBank[lang]).length,13);
-  for(const c of colors){
+  assert.equal(Object.keys(voiceBank[lang]).length,43);
+  for(const [category,items] of Object.entries({colors,shapes,numbers}))for(const c of items){
    const clip=resolveClip(c[lang],voiceBank[lang]);
-   assert.equal(clip.url,'./assets/audio/'+lang+'/colors/'+c.id+'.mp3');
+   assert.equal(clip.url,'./assets/audio/'+lang+'/'+category+'/'+c.id+'.mp3');
    assert.ok(fs.statSync(new URL('../'+clip.url.slice(2),import.meta.url)).size>1000);
    assert.equal(clip.start,undefined);assert.equal(clip.duration,undefined);urls.add(clip.url);
   }
  }
- assert.equal(urls.size,26);
+ assert.equal(urls.size,86);
 });
 test('full file playback in ES/EN, measured gap, cancellation and optional fallback',async()=>{
  const played=[],spoken=[],fetched=[];let timer;
@@ -41,7 +44,15 @@ test('full file playback in ES/EN, measured gap, cancellation and optional fallb
  played.length=0;
  speak({es:'azul',en:'blue'},'bi');await new Promise(r=>setTimeout(r,30));stopVoice();
  await new Promise(r=>setTimeout(r,LANGUAGE_PAUSE_MS+30));assert.equal(played.length,1);
- await new Promise(resolve=>speak({es:'uno',en:'one'},'bi',true,resolve));assert.deepEqual(spoken,[]);
- await new Promise(resolve=>speak({es:'uno',en:'one'},'bi',true,resolve,{deviceFallback:true}));assert.deepEqual(spoken,['uno','one']);
+ await new Promise(resolve=>speak({es:'veintiuno',en:'twenty-one'},'bi',true,resolve));assert.deepEqual(spoken,[]);
+ await new Promise(resolve=>speak({es:'veintiuno',en:'twenty-one'},'bi',true,resolve,{deviceFallback:true}));assert.deepEqual(spoken,['veintiuno','twenty-one']);
  assert.equal(fetched.length,3);
+ played.length=0;
+ await new Promise(resolve=>speak({es:'triángulo',en:'triangle'},'bi',true,resolve));
+ assert.deepEqual(played.map(x=>x.url),['./assets/audio/es/shapes/triangle.mp3','./assets/audio/en/shapes/triangle.mp3']);
+ assert.deepEqual(played.map(x=>x.args),[[0],[0]]);
+ played.length=0;
+ await new Promise(resolve=>speak({es:'veinte',en:'twenty'},'bi',true,resolve));
+ assert.deepEqual(played.map(x=>x.url),['./assets/audio/es/numbers/20.mp3','./assets/audio/en/numbers/20.mp3']);
+ assert.deepEqual(played.map(x=>x.args),[[0],[0]]);
 });
