@@ -1,0 +1,191 @@
+[
+  {
+    "id": "A",
+    "letter": "A",
+    "es": "a",
+    "en": "A",
+    "spanishOnly": false
+  },
+  {
+    "id": "B",
+    "letter": "B",
+    "es": "be",
+    "en": "B",
+    "spanishOnly": false
+  },
+  {
+    "id": "C",
+    "letter": "C",
+    "es": "ce",
+    "en": "C",
+    "spanishOnly": false
+  },
+  {
+    "id": "D",
+    "letter": "D",
+    "es": "de",
+    "en": "D",
+    "spanishOnly": false
+  },
+  {
+    "id": "E",
+    "letter": "E",
+    "es": "e",
+    "en": "E",
+    "spanishOnly": false
+  },
+  {
+    "id": "F",
+    "letter": "F",
+    "es": "efe",
+    "en": "F",
+    "spanishOnly": false
+  },
+  {
+    "id": "G",
+    "letter": "G",
+    "es": "ge",
+    "en": "G",
+    "spanishOnly": false
+  },
+  {
+    "id": "H",
+    "letter": "H",
+    "es": "hache",
+    "en": "H",
+    "spanishOnly": false
+  },
+  {
+    "id": "I",
+    "letter": "I",
+    "es": "i",
+    "en": "I",
+    "spanishOnly": false
+  },
+  {
+    "id": "J",
+    "letter": "J",
+    "es": "jota",
+    "en": "J",
+    "spanishOnly": false
+  },
+  {
+    "id": "K",
+    "letter": "K",
+    "es": "ka",
+    "en": "K",
+    "spanishOnly": false
+  },
+  {
+    "id": "L",
+    "letter": "L",
+    "es": "ele",
+    "en": "L",
+    "spanishOnly": false
+  },
+  {
+    "id": "M",
+    "letter": "M",
+    "es": "eme",
+    "en": "M",
+    "spanishOnly": false
+  },
+  {
+    "id": "N",
+    "letter": "N",
+    "es": "ene",
+    "en": "N",
+    "spanishOnly": false
+  },
+  {
+    "id": "Ñ",
+    "letter": "Ñ",
+    "es": "eñe",
+    "en": "Spanish N with a tilde",
+    "spanishOnly": true
+  },
+  {
+    "id": "O",
+    "letter": "O",
+    "es": "o",
+    "en": "O",
+    "spanishOnly": false
+  },
+  {
+    "id": "P",
+    "letter": "P",
+    "es": "pe",
+    "en": "P",
+    "spanishOnly": false
+  },
+  {
+    "id": "Q",
+    "letter": "Q",
+    "es": "cu",
+    "en": "Q",
+    "spanishOnly": false
+  },
+  {
+    "id": "R",
+    "letter": "R",
+    "es": "erre",
+    "en": "R",
+    "spanishOnly": false
+  },
+  {
+    "id": "S",
+    "letter": "S",
+    "es": "ese",
+    "en": "S",
+    "spanishOnly": false
+  },
+  {
+    "id": "T",
+    "letter": "T",
+    "es": "te",
+    "en": "T",
+    "spanishOnly": false
+  },
+  {
+    "id": "U",
+    "letter": "U",
+    "es": "u",
+    "en": "U",
+    "spanishOnly": false
+  },
+  {
+    "id": "V",
+    "letter": "V",
+    "es": "uve",
+    "en": "V",
+    "spanishOnly": false
+  },
+  {
+    "id": "W",
+    "letter": "W",
+    "es": "doble u",
+    "en": "W",
+    "spanishOnly": false
+  },
+  {
+    "id": "X",
+    "letter": "X",
+    "es": "equis",
+    "en": "X",
+    "spanishOnly": false
+  },
+  {
+    "id": "Y",
+    "letter": "Y",
+    "es": "ye",
+    "en": "Y",
+    "spanishOnly": false
+  },
+  {
+    "id": "Z",
+    "letter": "Z",
+    "es": "zeta",
+    "en": "Z",
+    "spanishOnly": false
+  }
+]
