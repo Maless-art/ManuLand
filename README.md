@@ -1,6 +1,6 @@
-# ManuLand v0.2.0
+# ManuLand v0.3.0-preview.1
 
-Prototipo educativo bilingüe creado para Manuelito. Aplicación web estática, sin backend, cuentas, publicidad ni dependencias de producción. Esta versión incorpora las voces naturales aprobadas: juguetona en español y narradora en inglés.
+Prototipo educativo bilingüe creado para Manuelito. Aplicación web estática, sin backend, cuentas, publicidad ni dependencias de producción. Esta versión previa integra nombres de colores con voces Beatriz y Belle B de ElevenLabs.
 
 ## Publicar en GitHub y Vercel
 
@@ -26,7 +26,7 @@ Instalar en iPhone/iPad: Safari → Compartir → Añadir a pantalla de inicio. 
 - Practicar: identificar un color, figura o numeral; respuestas aleatorias sin pistas textuales sobre los botones.
 - Abecedario: 27 letras en español/bilingüe y 26 en inglés. Aprender presenta mayúsculas y minúsculas juntas; Practicar pide identificar la mayúscula; Desafío pide identificar la minúscula. En bilingüe, Ñ se pronuncia en español y se explica en inglés que pertenece al abecedario español. La Ñ no aparece como pregunta ni distractor en modalidad solo inglés.
 - Desafío: seleccionar una combinación de color + figura, o el grupo de figuras con la cantidad solicitada. El mundo mixto alterna los tipos de preguntas.
-- Idioma: botón 🌎 ES + EN / ES / EN (cambia entre los tres). El modo bilingüe dice primero español y después inglés mediante grabaciones naturales precargadas (síntesis del dispositivo solo como respaldo). El idioma se fija durante una pregunta para preservar la interpretación estadística. Se cambia desde el menú o panel parental.
+- Idioma: botón 🌎 ES + EN / ES / EN (cambia entre los tres). El modo bilingüe dice primero español y después inglés mediante grabaciones naturales donde están disponibles (síntesis del dispositivo opcional y desactivada por defecto). El idioma se fija durante una pregunta para preservar la interpretación estadística. Se cambia desde el menú o panel parental.
 - Altavoz junto a la pregunta: repetir; altavoz de cabecera: activar/desactivar voz.
 - Errores sin pérdida de estrellas ni tiempo límite. Se puede elegir de nuevo. Un acierto concede una estrella, terminar una ronda añade cinco estrellas. Continuar manualmente o esperar el siguiente ejercicio.
 - El panel parental se abre con ⚙ y una comprobación simple (7 + 8 = 15). No es autenticación ni seguridad real. Ajusta idioma, rango numérico, opciones (2–6), longitud de ronda (5/10/15), voz y adaptación.
@@ -43,66 +43,28 @@ Instalar en iPhone/iPad: Safari → Compartir → Añadir a pantalla de inicio. 
 - localStorage conserva ajustes, estrellas e historial. El panel permite exportar una copia JSON y borrar el progreso. No hay sincronización entre dispositivos ni importación en esta versión. Si se borran los datos del navegador se pierde el historial. No se transmite ningún dato a servidores.
 - Aprender no afecta las estadísticas.
 
-## Arquitectura
+## Arquitectura y audio modular
 
-```
-index.html                  Entrada
-manifest.webmanifest        Nombre, íconos e instalación
-sw.js                       Caché offline versionada
-css/styles.css              Diseño responsive
-data/colors.json            Colores: id, nombres y hex
-data/shapes.json            Formas: id, traducciones y género
-data/numbers.json           Rangos configurables
-data/letters.json           Letras y nombres bilingües
-js/content.js               Catálogo, traducciones y nombres numéricos
-js/engine.js                Generador y tipos de preguntas
-js/progress.js              Persistencia, métricas y selección adaptativa
-js/audio.js                 Reproducción secuencial, resolución de grabaciones y respaldo TTS
-js/voice-bank.js            Índice de grabaciones por idioma
-assets/audio/es/            Banco de grabaciones en español (MP3)
-assets/audio/en/            Banco de grabaciones en inglés (MP3)
-js/app.js                   Navegación, interfaz y eventos
-assets/icons/               Íconos PWA provisionales
-tests/                      Pruebas unitarias e integración
-```
+- `data/voice-manifest.json`: diccionario de textos canónicos por idioma y archivo.
+- `js/voice-bank.js`: índice generado desde el manifiesto.
+- `js/audio.js`: reproducción íntegra de MP3, precarga bajo demanda, cancelación al cambiar de pantalla y pausa de 900 ms entre idiomas. Busca frases completas; no recorta ni concatena palabras.
+- `assets/audio/es/colors/` y `assets/audio/en/colors/`: 13 MP3 por idioma.
+- Agregar nuevas grabaciones en `assets/audio/{es,en}/{shapes,numbers,letters,phrases}/` y actualizar el manifiesto con la frase exacta que solicita el juego (minúsculas, sin puntuación, guiones convertidos a espacios).
+- Ejecutar `node scripts/update-cache.mjs`: valida rutas, regenera banco y caché offline a partir de la versión en package.json. Cambiar también la etiqueta de versión en app.js al publicar.
+- Conservar IDs de conceptos y la clave localStorage `manuland.v1` para mantener el historial. Números son ampliables hasta 100 con los límites actuales; nuevas categorías deben registrar catálogo, representación y generación de preguntas.
 
-Los archivos de datos se pueden ampliar sin sustituir el motor. Las palabras nuevas sin grabación se leen mediante síntesis hasta agregar su recurso natural. Conservar IDs de conceptos existentes para no desconectar el historial. Para agregar colores, editar colors.json; para figuras nuevas, añadir el registro y su estilo CSS. Para una nueva categoría, registrar la categoría y su catálogo, definir su renderizado y, si necesita una mecánica especial, añadir su generador; el sistema de intentos y adaptación es común. Los números se generan dinámicamente hasta 100; para superar 100 será necesario ampliar numberWords y los límites en data/numbers.json. Subir el número máximo no requiere editar código si es <= 100. Para cada versión, modificar CACHE en sw.js y el texto de versión y revisar ASSETS si se incorporan recursos. Para los bancos de voz: scripts/plan.mjs organiza textos, scripts/pack-bank.py corta las grabaciones maestras, nivela los clips y los empaqueta en dos bancos MP3 y scripts/update-cache.mjs actualiza el precaché cuando se añade audio. El archivo AUDIO-RESULTS.json registra los cortes aceptados y omitidos; las grabaciones maestras no se incluyen en el ZIP de producción.
+## Estado de esta versión previa
 
-## Voces de ManuLand v0.2.0
+**Este ZIP es una prueba de integración, no la versión v0.3.0 final.**
+Incluye los nombres de los 13 colores en ambos idiomas (26 grabaciones). El resto de vocabulario, instrucciones completas para los modos de preguntas y mensajes de ánimo todavía no tienen archivos naturales.
+- En modo Aprender > Colores se reproduce Beatriz (ES) y Belle B (EN) según el idioma seleccionado.
+- Los demás modos y categorías mantienen sus funciones visuales y estadísticas.
+- Por defecto no se habla cuando no existe MP3; para jugar usando instrucciones habladas mientras se completan las grabaciones, activar el respaldo del dispositivo en el panel parental. Puede sonar robótico.
+- No usa ElevenLabs durante el juego ni requiere clave API; solo reproduce los archivos locales precargados por el Service Worker.
+- Créditos de las voces: elevenlabs.io. Audios generados bajo plan gratuito, destinados a uso no comercial y sujetos a condiciones de atribución; el título del documento incluye elevenlabs.io.
+- Tras publicar sobre una versión anterior, abrir online, esperar la actualización del Service Worker y recargar. Si sigue mostrando la versión antigua, cerrar y volver a abrir antes de borrar datos. No borrar datos del sitio salvo que se acepte perder progreso.
 
-- 136 clips en español y 127 en inglés, 263 en total, agrupados por idioma en dos sprites MP3 con índice de offsets. No es necesario subir cientos de archivos.
-- AudioContext decodifica los bancos y reproduce solo el segmento solicitado. Se priorizan frases completas y se construyen preguntas dinámicas con una secuencia de clips (números compuestos, color + forma, letras).
-- Las 100 cifras se cubren con unidades, 1–30, decenas y cien. Los números del 31 en adelante se pueden componer con clips naturales.
-- Cuatro felicitaciones y dos mensajes de ánimo; se espera la finalización de la locución antes de avanzar, con un tiempo máximo de respaldo.
-- Las pruebas verifican el mapeo y la reproducción simulada, no la pronunciación audible. Confirmar en iPhone/tablet que las voces y frases coinciden, especialmente el inglés.
-- El archivo scripts/voice-plan.json contiene el guion con marcas de tiempo, incluyendo los bloques correctivos. No contiene IDs privados ni rutas de grabaciones maestras.
+## Pruebas
 
-## Actualización desde 0.1.0 o 0.1.1
-
-Sustituir todos los archivos de la raíz y desplegar en el mismo proyecto/dominio. Se mantiene la clave localStorage, por lo que el progreso anterior se conserva en el mismo navegador/origen si no se borran los datos. Tras desplegar, cerrar y volver a abrir la PWA, o recargar nuevamente si aún aparece una versión anterior.
-
-## Pruebas y limitaciones
-
-Se añade prueba de resolución de audio natural, cobertura de números y preguntas, reproducción bilingüe y cancelación simuladas.
-
-Ejecutar `npm test` (Node 18+). No es necesario instalar dependencias para esas pruebas.
-- Pruebas de catálogo y traducciones, generación aleatoria, intentos/duplicados, pesos, estadísticas y persistencia.
-- Prueba de interfaz con DOM simulado: navegación, aprendizaje, orden de voz bilingüe simulado, ronda, errores y estrellas, panel y rango ampliable.
-- Prueba simulada de Service Worker: recursos existentes, caché, limpieza y fallback offline.
-- Incluye prueba E2E opcional `tests/browser.cjs` con Playwright y Chromium. Para ejecutarla, tener Playwright y Chromium instalados, levantar servidor en puerto 8765, ejecutar `node tests/browser.cjs` (CHROMIUM_PATH para configurar ejecutable). **No se pudo ejecutar en el entorno de creación** porque el binario Chromium faltaba. Por tanto, no se verificó en un navegador real la apariencia, instalación, audio audible ni PWA offline en dispositivos; esas comprobaciones siguen pendientes.
-
-### Prueba manual recomendada en la tablet/iPhone
-1. Abrir desde Vercel, instalar y verificar icono.
-2. Cambiar ES/EN/bilingüe, tocar una tarjeta y confirmar que las voces suenan claramente. Confirmar el orden de idiomas en Practicar y Desafío.
-3. Fallar tres veces y acertar la cuarta; verificar que el panel registra 25%.
-4. Cambiar el rango a 50, confirmar tarjetas y preguntas nuevas.
-5. Rotar dispositivo, verificar que los controles se ven y se pueden tocar.
-6. Cerrar/reabrir, confirmar progreso. Después de la carga inicial, activar modo avión y comprobar navegación y sonido.
-7. Probar con Manuelito y ajustar dificultad, colores, tamaño, voces y ritmo.
-
-### Alcance del prototipo
-- Las voces naturales se reproducen desde MP3 incluidos en la caché offline. Se priorizan frases completas y se combinan fragmentos para preguntas dinámicas (por ejemplo, números compuestos y color + figura). Si falta algún fragmento o hay un error de reproducción, la pregunta completa se lee mediante las voces del dispositivo. La síntesis de respaldo puede requerir internet.
-- Se validaron técnicamente los cortes y niveles; el entorno no permite escuchar los masters, por lo que la comprobación auditiva y de pronunciación debe hacerse en la tablet. Esta versión sigue siendo un prototipo.
-- Gráficos temporales en CSS con sombreado, emojis e icono provisional. No incluye avatar personalizado, mascotas, música, habitación virtual, medallas ni ilustraciones 3D finales.
-- No incluye arrastrar/ordenar/emparejar, solo exploración y selección de respuestas, con desafíos combinados y de conteo. Cantidades altas pueden resultar difíciles de distinguir en pantallas pequeñas.
-- La selección y configuración son locales; los porcentajes se calculan sobre los intentos guardados, no diagnósticos. Se recomienda supervisión adulta.
+`npm test` ejecuta pruebas del catálogo, estadísticas, UI simulada, reproducibilidad de rutas, orden de audio, pausa/cancelación, respaldo y precaché.
+Los 26 MP3 se decodificaron íntegramente mediante FFmpeg; esto no valida auditivamente cada pronunciación. El entorno no pudo iniciar Chromium (falta el ejecutable), así que las pruebas reales de navegador, audio perceptivo, instalación y offline en dispositivos quedan pendientes.

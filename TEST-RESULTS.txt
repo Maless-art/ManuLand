@@ -1,20 +1,28 @@
-✔ resolver prefiere la grabación completa, y no mezcla audios si falta una palabra (7.14259ms)
-✔ catálogo: archivos presentes y grabaciones para palabras y números (18.964066ms)
-✔ recorrido de preguntas y mundos: resolver audio en ambos idiomas (1093.26185ms)
-✔ reproducción secuencial bilingüe y cancelación (reproductor simulado) (35.081386ms)
-✔ catálogo ampliable y nombres (5.62113ms)
-✔ preguntas únicas y válidas en todas las combinaciones (834.976795ms)
-✔ intentos, primer acierto, abandono, idioma y duplicados (9.229464ms)
-✔ precisión y pesos adaptativos (3.843956ms)
-✔ localStorage round trip (2.934401ms)
-✔ abecedario: 27 letras en español y bilingüe, 26 en inglés; ejercicios de mayúsculas y minúsculas (72.490397ms)
-✔ Service Worker: precache, limpieza selectiva, fallback offline (15.574619ms)
-✔ UI state transitions with simulated DOM, audio and storage (308.124552ms)
-ℹ tests 12
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> manuland@0.3.0-preview.1 test
+> node --test tests/*.test.js
+
+✔ exact phrase only, with normalization; never cuts or concatenates (1.553016ms)
+✔ all 26 unique full-color files and correct language paths (4.138163ms)
+✔ full file playback in ES/EN, measured gap, cancellation and optional fallback (2776.134552ms)
+✔ catálogo ampliable y nombres (3.119732ms)
+✔ preguntas únicas y válidas en todas las combinaciones (145.082834ms)
+✔ intentos, primer acierto, abandono, idioma y duplicados (1.12374ms)
+✔ precisión y pesos adaptativos (0.451699ms)
+✔ localStorage round trip (0.318049ms)
+✔ abecedario: 27 letras en español y bilingüe, 26 en inglés; ejercicios de mayúsculas y minúsculas (12.64054ms)
+✔ Service Worker: precache, limpieza selectiva, fallback offline (6.461128ms)
+✔ UI state transitions with simulated DOM, audio and storage (2888.486446ms)
+ℹ tests 11
 ℹ suites 0
-ℹ pass 12
+ℹ pass 11
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 1654.940889
+ℹ duration_ms 3088.785559
+
+PASS: 26 unique complete MP3 files decoded, all served matching bytes over local HTTP.
+NOT RUN: native browser E2E (Chromium executable missing).
+PENDING: human listening; physical device installation and offline playback.
