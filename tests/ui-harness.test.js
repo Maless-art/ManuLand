@@ -11,7 +11,7 @@ test('UI state transitions with simulated DOM, audio and storage',async()=>{
  await import('../js/app.js');
  const click=(action,id)=>listeners.click({target:{closest:()=>({dataset:{action,id},classList:{contains:()=>false,remove(){},add(){}}})}});
  const change=(setting,value)=>listeners.change({target:{dataset:{setting},value}});
- assert.match(root.innerHTML,/ManuLand/);click('mode','learn');click('world','numbers');assert.match(root.innerHTML,/numbers:1/);click('learn-item','numbers:1');assert.deepEqual(spoken.slice(-2).map(x=>x[1]),['es-PA','en-US']);click('next-page');assert.match(root.innerHTML,/numbers:7/);click('home');
+ assert.match(root.innerHTML,/v0.3.0-preview.1/);click('parents'); assert.match(root.innerHTML,/Voz del dispositivo para audios pendientes/); listeners.change({target:{dataset:{setting:'deviceFallback'},type:'checkbox',checked:true}});click('home');click('mode','learn');click('world','numbers');assert.match(root.innerHTML,/numbers:1/);click('learn-item','numbers:1');await new Promise(r=>setTimeout(r,950));assert.deepEqual(spoken.slice(-2).map(x=>x[1]),['es-PA','en-US']);click('next-page');assert.match(root.innerHTML,/numbers:7/);click('home');
  click('mode','practice');click('world','numbers');
  const count=()=>[...root.innerHTML.matchAll(/class="answer quiz-card/g)].length;
  assert.equal(count(),4);
@@ -29,9 +29,9 @@ test('UI state transitions with simulated DOM, audio and storage',async()=>{
  click('home');assert.equal(JSON.parse(stored.get('manuland.v1')).settings.max,50);
  click('mode','learn');assert.match(root.innerHTML,/Abecedario \/ Alphabet/);click('world','letters');
  assert.match(root.innerHTML,/letter-art/);assert.match(root.innerHTML,/letters:A/);
- click('learn-item','letters:A');assert.deepEqual(spoken.slice(-2),[['Letra a','es-PA'],['Letter A','en-US']]);
+ click('learn-item','letters:A');await new Promise(r=>setTimeout(r,950));assert.deepEqual(spoken.slice(-2),[['Letra a','es-PA'],['Letter A','en-US']]);
  click('next-page');click('next-page');assert.match(root.innerHTML,/letters:Ñ/);
- click('learn-item','letters:Ñ');assert.deepEqual(spoken.slice(-2),[['Letra eñe','es-PA'],['This letter belongs to the Spanish alphabet.','en-US']]);
+ click('learn-item','letters:Ñ');await new Promise(r=>setTimeout(r,950));assert.deepEqual(spoken.slice(-2),[['Letra eñe','es-PA'],['This letter belongs to the Spanish alphabet.','en-US']]);
  click('language');click('language');click('next-page');click('next-page');assert.doesNotMatch(root.innerHTML,/letters:Ñ/);
  click('home');click('mode','challenge');click('world','letters');assert.match(root.innerHTML,/lowercase/);
  click('home');click('parents');assert.match(root.innerHTML,/Abecedario/);
