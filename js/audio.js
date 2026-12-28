@@ -1,28 +1,24 @@
 import {voiceBank} from './voice-bank.js';
-let generation=0;
-let context=null;
-let source=null;
+
+export const LANGUAGE_PAUSE_MS=900;
+let generation=0,context=null,source=null,cancelCurrent=null,pauseTimer=null;
 const buffers=new Map();
-let cancelCurrent=null;
-export function normalizeSpeech(s){return String(s??'').normalize('NFC').toLowerCase().replace(/[¡!¿?.,;:]/g,'').replace(/-/g,' ').replace(/\s+/g,' ').trim()}
-export function resolveClips(text,bank){
- const words=normalizeSpeech(text).split(' ').filter(Boolean);
- if(!words.length)return [];
- // Prefer a complete recording; otherwise find a full segmentation with the fewest clips.
- const best=Array(words.length+1).fill(null);best[words.length]=[];
- for(let i=words.length-1;i>=0;i--){
-  for(let j=words.length;j>i;j--){
-   const key=words.slice(i,j).join(' ');
-   if(Object.hasOwn(bank,key)&&best[j]!==null){
-    const candidate=[bank[key],...best[j]];
-    if(best[i]===null||candidate.length<best[i].length)best[i]=candidate;
-   }
-  }
- }
- return best[0];
+
+export function normalizeSpeech(s){
+ return String(s??'').normalize('NFC').toLowerCase().replace(/[¡!¿?.,;:]/g,'').replace(/-/g,' ').replace(/\s+/g,' ').trim();
+}
+// Whole MP3 only. No timestamp slices, no inferred word combinations.
+export function resolveClip(text,bank){
+ const key=normalizeSpeech(text);
+ return Object.hasOwn(bank,key)?bank[key]:null;
+}
+export function hasRecording(pair,language){
+ const langs=language==='bi'?['es','en']:[language];
+ return langs.some(l=>resolveClip(pair[l],voiceBank[l]||{}));
 }
 export function stopVoice(){
  generation++;
+ if(pauseTimer!==null){clearTimeout(pauseTimer);pauseTimer=null}
  if(cancelCurrent){const cancel=cancelCurrent;cancelCurrent=null;cancel()}
  if(source){try{source.onended=null;source.stop()}catch{}source=null}
  if('speechSynthesis'in window)window.speechSynthesis.cancel();
@@ -32,15 +28,16 @@ function deviceVoice(text,l,g,done){
  if(g!==generation)return;
  if(!('speechSynthesis'in window)||!('SpeechSynthesisUtterance'in window)){done();return}
  const locale=l==='es'?'es-PA':'en-US',voices=window.speechSynthesis.getVoices();
- const u=new SpeechSynthesisUtterance(text);u.lang=locale;u.rate=.83;u.pitch=1.06;
+ const u=new window.SpeechSynthesisUtterance(text);u.lang=locale;u.rate=.83;u.pitch=1.06;
  const compatible=voices.filter(v=>v.lang.toLowerCase().startsWith(l));
  const matching=compatible.find(v=>v.lang.toLowerCase()===locale.toLowerCase()&&v.localService)||compatible.find(v=>v.localService)||compatible.find(v=>v.lang.toLowerCase()===locale.toLowerCase())||compatible[0];
  if(matching)u.voice=matching;
- let finished=false;const next=()=>{if(finished)return;finished=true;clearTimeout(watchdog);if(g===generation)done()};
+ let finished=false;
+ const next=()=>{if(finished)return;finished=true;clearTimeout(watchdog);if(g===generation)done()};
  const watchdog=setTimeout(next,15000);
- // Cancel also clears the fallback watchdog on navigation.
  cancelCurrent=()=>{finished=true;clearTimeout(watchdog)};
- u.onend=next;u.onerror=next;window.speechSynthesis.speak(u);
+ u.onend=next;u.onerror=next;
+ try{window.speechSynthesis.speak(u)}catch{next()}
 }
 function bufferFor(url){
  if(!buffers.has(url)){
@@ -49,13 +46,14 @@ function bufferFor(url){
  }
  return buffers.get(url);
 }
-function recorded(clips,g,done,fail){
+function recorded(clip,g,done,fail){
  let settled=false;
- const timeout=setTimeout(()=>finish(false),12000);
+ const timeout=setTimeout(()=>finish(false),15000);
  function finish(ok){
   if(settled)return;settled=true;clearTimeout(timeout);
   if(g!==generation)return;
   if(!ok&&source){try{source.onended=null;source.stop()}catch{}source=null}
+  cancelCurrent=null;
   if(ok)done();else fail();
  }
  cancelCurrent=()=>{settled=true;clearTimeout(timeout)};
@@ -63,34 +61,28 @@ function recorded(clips,g,done,fail){
   const Ctor=window.AudioContext||window.webkitAudioContext;
   if(!context)context=new Ctor();
   const resume=context.state==='running'?Promise.resolve():context.resume();
-  Promise.all([resume,...clips.map(clip=>bufferFor(clip.url))]).then(([, ...decoded])=>{
+  Promise.all([resume,bufferFor(clip.url)]).then(([,buf])=>{
    if(settled||g!==generation)return;
-   function next(i){
-    if(settled||g!==generation)return;
-    if(i===clips.length){finish(true);return}
-    const clip=clips[i],buf=decoded[i];
-    if(clip.start+clip.duration>buf.duration+.06){finish(false);return}
-    try{
-     const node=context.createBufferSource();source=node;node.buffer=buf;node.connect(context.destination);
-     node.onended=()=>{if(source===node)source=null;next(i+1)};
-     node.start(0,clip.start,clip.duration);
-    }catch{finish(false)}
-   }
-   next(0);
+   try{
+    const node=context.createBufferSource();source=node;node.buffer=buf;node.connect(context.destination);
+    node.onended=()=>{if(source===node)source=null;finish(true)};
+    node.start(0);
+   }catch{finish(false)}
   }).catch(()=>finish(false));
  }catch{finish(false)}
 }
-export function speak(pair,language,enabled=true,onComplete=()=>{}){
+export function speak(pair,language,enabled=true,onComplete=()=>{},options={}){
  stopVoice();const g=generation;
  if(!enabled||!available()){onComplete();return}
  const langs=language==='bi'?['es','en']:[language];
+ const entries=langs.map(l=>({l,text:pair[l],clip:resolveClip(pair[l],voiceBank[l]||{})})).filter(x=>x.text&&(x.clip||options.deviceFallback));
  function next(i){
   if(g!==generation)return;
-  if(i>=langs.length){cancelCurrent=null;onComplete();return}
-  const l=langs[i],text=pair[l];if(!text){next(i+1);return}
-  const clips=resolveClips(text,voiceBank[l]||{});
-  const fallback=()=>deviceVoice(text,l,g,()=>next(i+1));
-  if(clips?.length&&typeof (window.AudioContext||window.webkitAudioContext)==='function')recorded(clips,g,()=>next(i+1),fallback);
+  if(i>=entries.length){cancelCurrent=null;onComplete();return}
+  const {l,text,clip}=entries[i];
+  const advance=()=>{if(g!==generation)return;if(i+1<entries.length){pauseTimer=setTimeout(()=>{pauseTimer=null;next(i+1)},LANGUAGE_PAUSE_MS)}else next(i+1)};
+  const fallback=()=>{if(options.deviceFallback)deviceVoice(text,l,g,advance);else advance()};
+  if(clip&&typeof(window.AudioContext||window.webkitAudioContext)==='function')recorded(clip,g,advance,fallback);
   else fallback();
  }
  next(0);

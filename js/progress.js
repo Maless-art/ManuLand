@@ -1,5 +1,5 @@
 const KEY='manuland.v1';
-export const defaults={lang:'bi',max:20,options:4,adaptive:true,sound:true,round:5};
+export const defaults={lang:'bi',max:20,options:4,adaptive:true,sound:true,deviceFallback:false,round:5};
 export function blank(){return {version:1,settings:{...defaults},stars:0,questions:[],active:{}}}
 export function load(storage=globalThis.localStorage){
  try{const s=JSON.parse(storage.getItem(KEY));if(s?.version===1 && Array.isArray(s.questions))return {...blank(),...s,settings:{...defaults,...s.settings}}}catch{}
