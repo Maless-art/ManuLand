@@ -7,3 +7,46 @@
 .quantity:has(.shape:nth-child(41)) .shape{max-height:9px;max-width:9px}
 .quantity:has(.shape:nth-child(21)):not(:has(.shape:nth-child(41))){gap:2px}
 @media(max-width:580px){.quantity:has(.shape:nth-child(41)) .shape{max-height:7px;max-width:7px}}
+
+/* Alphabet world */
+.letter-art{font-weight:1000;color:#c66b20;font-size:clamp(52px,12vw,106px);line-height:1;text-shadow:0 4px 0 #f7dfb3}
+.learn-card .letter-art+span{color:#9f5e25;font-size:clamp(24px,5vw,38px);line-height:1}
+.worlds-grid .tile[data-id="mixed"]{grid-column:1/-1;min-height:100px;flex-direction:row;padding:12px;gap:14px}
+.worlds-grid .tile[data-id="mixed"] .tile-art{font-size:clamp(40px,6vw,75px)}
+@media(orientation:landscape) and (max-height:600px){.worlds-grid:has(.tile[data-id="mixed"]){grid-template-columns:repeat(5,minmax(0,1fr))}.worlds-grid .tile[data-id="mixed"]{grid-column:auto;min-height:105px;flex-direction:column;gap:8px}.worlds-grid .tile[data-id="mixed"] .tile-art{font-size:55px}.quiz-card .letter-art{font-size:clamp(40px,9vw,92px)}.learn-card .letter-art{font-size:64px}}
+
+/* Alphabet: large, clear pairs, independent of other learning cards. */
+.learn-card.letter-card {
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(6px, 1.8vw, 22px);
+  min-width: 0;
+  padding: 10px;
+}
+.letter-card .letter-art {
+  font-size: clamp(52px, 8vw, 100px);
+  color: #a84f11;
+  line-height: 1;
+  text-shadow: 0 3px 0 #f5c887, 0 6px 0 #f9e6cc;
+}
+.letter-card .letter-art + .letter-lower {
+  font-size: clamp(44px, 6vw, 76px);
+  font-weight: 900;
+  color: #2458a6;
+  line-height: 1;
+  text-shadow: 0 3px 0 #b8d7f8, 0 5px 0 #deedfa;
+}
+.quiz-card .letter-art {
+  font-size: clamp(48px, 10vw, 110px);
+}
+@media (max-width: 600px) {
+  .learn-card.letter-card { gap: 6px; padding: 7px; }
+  .letter-card .letter-art { font-size: clamp(48px, 12vw, 72px); }
+  .letter-card .letter-art + .letter-lower { font-size: clamp(36px, 9vw, 54px); }
+}
+@media (orientation: landscape) and (max-height: 600px) {
+  .learn-card.letter-card { gap: 4px; padding: 5px; }
+  .letter-card .letter-art { font-size: clamp(34px, 5.8vw, 65px); }
+  .letter-card .letter-art + .letter-lower { font-size: clamp(27px, 4.4vw, 49px); }
+}
