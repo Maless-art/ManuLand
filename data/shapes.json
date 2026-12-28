@@ -1,0 +1,12 @@
+[
+{"id":"circle","es":"círculo","en":"circle","gender":"m"},
+{"id":"square","es":"cuadrado","en":"square","gender":"m"},
+{"id":"triangle","es":"triángulo","en":"triangle","gender":"m"},
+{"id":"rectangle","es":"rectángulo","en":"rectangle","gender":"m"},
+{"id":"star","es":"estrella","en":"star","gender":"f"},
+{"id":"heart","es":"corazón","en":"heart","gender":"m","plural":"corazones"},
+{"id":"oval","es":"óvalo","en":"oval","gender":"m"},
+{"id":"diamond","es":"rombo","en":"diamond","gender":"m"},
+{"id":"pentagon","es":"pentágono","en":"pentagon","gender":"m"},
+{"id":"hexagon","es":"hexágono","en":"hexagon","gender":"m"}
+]

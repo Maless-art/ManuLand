@@ -1,1 +1,15 @@
-
+[
+{"id":"red","es":"rojo","en":"red","hex":"#ed3948"},
+{"id":"blue","es":"azul","en":"blue","hex":"#2581ef"},
+{"id":"yellow","es":"amarillo","en":"yellow","hex":"#ffd02f"},
+{"id":"green","es":"verde","en":"green","hex":"#26b65f"},
+{"id":"orange","es":"naranja","en":"orange","hex":"#ff8a25"},
+{"id":"purple","es":"morado","en":"purple","hex":"#9048cc"},
+{"id":"pink","es":"rosado","en":"pink","hex":"#f47ab4"},
+{"id":"brown","es":"marrón","en":"brown","hex":"#8e552d"},
+{"id":"black","es":"negro","en":"black","hex":"#252932"},
+{"id":"white","es":"blanco","en":"white","hex":"#fffefa"},
+{"id":"gray","es":"gris","en":"gray","hex":"#969ba5"},
+{"id":"cyan","es":"celeste","en":"light blue","hex":"#85d9f5"},
+{"id":"beige","es":"beige","en":"beige","hex":"#e6ca9a"}
+]
