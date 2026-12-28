@@ -23,7 +23,7 @@ export function createQuestion({content,state,mode,category,lang=state.settings.
   options=shuffle([make(target),...shuffle(peers,rng).slice(0,count-1).map(make)],rng);
   answer=target.key;
   const en=target.spanishOnly?'Spanish letter N with a tilde':'letter '+target.letter;
-  prompt=lower?{es:'¡Encuentra la '+target.es+' minúscula!',en:'Find the lowercase '+en+'!'}:{es:'¡Encuentra la letra '+target.es+'!',en:'Find the '+en+'!'};
+  prompt=lower?{es:'¡Encuentra la letra '+target.es+' minúscula!',en:'Find the lowercase '+en+'!'}:{es:'¡Encuentra la letra '+target.es+'!',en:'Find the '+en+'!'};
   kind=lower?'letter-case':'letter-identify';
  }else if(mode==='challenge' && ['colors','shapes'].includes(target.category)){
   const c=target.category==='colors'?target:pick(content.colors,rng),s=target.category==='shapes'?target:pick(content.shapes,rng);
