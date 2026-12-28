@@ -1,0 +1,110 @@
+{
+  "es": {
+    "rojo": {
+      "url": "./assets/audio/es/colors/red.mp3",
+      "voice": "Beatriz"
+    },
+    "azul": {
+      "url": "./assets/audio/es/colors/blue.mp3",
+      "voice": "Beatriz"
+    },
+    "amarillo": {
+      "url": "./assets/audio/es/colors/yellow.mp3",
+      "voice": "Beatriz"
+    },
+    "verde": {
+      "url": "./assets/audio/es/colors/green.mp3",
+      "voice": "Beatriz"
+    },
+    "naranja": {
+      "url": "./assets/audio/es/colors/orange.mp3",
+      "voice": "Beatriz"
+    },
+    "morado": {
+      "url": "./assets/audio/es/colors/purple.mp3",
+      "voice": "Beatriz"
+    },
+    "rosado": {
+      "url": "./assets/audio/es/colors/pink.mp3",
+      "voice": "Beatriz"
+    },
+    "marrón": {
+      "url": "./assets/audio/es/colors/brown.mp3",
+      "voice": "Beatriz"
+    },
+    "negro": {
+      "url": "./assets/audio/es/colors/black.mp3",
+      "voice": "Beatriz"
+    },
+    "blanco": {
+      "url": "./assets/audio/es/colors/white.mp3",
+      "voice": "Beatriz"
+    },
+    "gris": {
+      "url": "./assets/audio/es/colors/gray.mp3",
+      "voice": "Beatriz"
+    },
+    "celeste": {
+      "url": "./assets/audio/es/colors/cyan.mp3",
+      "voice": "Beatriz"
+    },
+    "beige": {
+      "url": "./assets/audio/es/colors/beige.mp3",
+      "voice": "Beatriz"
+    }
+  },
+  "en": {
+    "red": {
+      "url": "./assets/audio/en/colors/red.mp3",
+      "voice": "Belle B"
+    },
+    "blue": {
+      "url": "./assets/audio/en/colors/blue.mp3",
+      "voice": "Belle B"
+    },
+    "yellow": {
+      "url": "./assets/audio/en/colors/yellow.mp3",
+      "voice": "Belle B"
+    },
+    "green": {
+      "url": "./assets/audio/en/colors/green.mp3",
+      "voice": "Belle B"
+    },
+    "orange": {
+      "url": "./assets/audio/en/colors/orange.mp3",
+      "voice": "Belle B"
+    },
+    "purple": {
+      "url": "./assets/audio/en/colors/purple.mp3",
+      "voice": "Belle B"
+    },
+    "pink": {
+      "url": "./assets/audio/en/colors/pink.mp3",
+      "voice": "Belle B"
+    },
+    "brown": {
+      "url": "./assets/audio/en/colors/brown.mp3",
+      "voice": "Belle B"
+    },
+    "black": {
+      "url": "./assets/audio/en/colors/black.mp3",
+      "voice": "Belle B"
+    },
+    "white": {
+      "url": "./assets/audio/en/colors/white.mp3",
+      "voice": "Belle B"
+    },
+    "gray": {
+      "url": "./assets/audio/en/colors/gray.mp3",
+      "voice": "Belle B"
+    },
+    "light blue": {
+      "url": "./assets/audio/en/colors/cyan.mp3",
+      "voice": "Belle B"
+    },
+    "beige": {
+      "url": "./assets/audio/en/colors/beige.mp3",
+      "voice": "Belle B"
+    }
+  }
+}
