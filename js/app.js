@@ -22,7 +22,7 @@ function header(){
 }
 function tile(x,action){return '<button class="tile '+x.theme+'" data-action="'+action+'" data-id="'+x.id+'"><span class="tile-art" aria-hidden="true">'+x.icon+'</span><strong>'+esc(tr(x.es,x.en))+'</strong></button>'}
 function home(){
- return '<main class="home"><section class="hero"><div class="hero-logo" aria-label="ManuLand">'+[...'ManuLand'].map((l,i)=>'<span style="--i:'+i+'">'+l+'</span>').join('')+'</div><p>'+esc(tr('¡Aprendamos jugando!','Let’s learn through play!'))+'</p></section><section class="tiles modes">'+modes.map(m=>tile(m,'mode')).join('')+'</section><div class="home-footer"><button class="secondary" data-action="install">📲 '+esc(tr('Instalar juego','Install game'))+'</button><span class="version">v0.3.0-preview.3</span></div></main>';
+ return '<main class="home"><section class="hero"><div class="hero-logo" aria-label="ManuLand">'+[...'ManuLand'].map((l,i)=>'<span style="--i:'+i+'">'+l+'</span>').join('')+'</div><p>'+esc(tr('¡Aprendamos jugando!','Let’s learn through play!'))+'</p></section><section class="tiles modes">'+modes.map(m=>tile(m,'mode')).join('')+'</section><div class="home-footer"><button class="secondary" data-action="install">📲 '+esc(tr('Instalar juego','Install game'))+'</button><span class="version">v0.3.0-preview.4</span></div></main>';
 }
 function worlds(){return '<main class="worlds">'+title('Elige un mundo','Choose a world')+'<section class="tiles worlds-grid">'+categories.filter(c=>mode!=='learn'||c.id!=='mixed').map(c=>tile(c,'world')).join('')+'</section></main>'}
 function graphic(o){
@@ -37,7 +37,7 @@ function learning(){
  const per=6,pages=Math.ceil(items.length/per);learnPage=Math.min(learnPage,pages-1);
  const c=categories.find(x=>x.id===category);
  const hasAudio=state.settings.deviceFallback||items.some(x=>hasRecording(x,state.settings.lang));
- return '<main class="learn-view">'+title(c.es,c.en)+'<p class="instruction">'+esc(hasAudio?tr('Toca para escuchar','Tap to listen'):tr('Grabaciones pendientes','Recordings coming soon'))+'</p><section class="learn-grid">'+items.slice(learnPage*per,(learnPage+1)*per).map(x=>'<button class="answer learn-card" data-action="learn-item" data-id="'+x.key+'">'+graphic(simpleOption(x))+'<span>'+esc(x.category==='letters'?x.letter.toLowerCase():label(x))+'</span></button>').join('')+'</section><div class="pager">'+button('prev','◀',tr('Anterior','Previous'),learnPage===0?'inactive':'')+'<span>'+(learnPage+1)+' / '+pages+'</span>'+button('next-page','▶',tr('Siguiente','Next'),learnPage+1===pages?'inactive':'')+'</div></main>';
+ return '<main class="learn-view">'+title(c.es,c.en)+'<p class="instruction">'+esc(hasAudio?tr('Toca para escuchar','Tap to listen'):tr('Grabaciones pendientes','Recordings coming soon'))+'</p><section class="learn-grid">'+items.slice(learnPage*per,(learnPage+1)*per).map(x=>'<button class="answer learn-card'+(x.category==='letters'?' letter-card':'')+'" data-action="learn-item" data-id="'+x.key+'">'+graphic(simpleOption(x))+'<span'+(x.category==='letters'?' class="letter-lower"':'')+'>'+esc(x.category==='letters'?x.letter.toLowerCase():label(x))+'</span></button>').join('')+'</section><div class="pager">'+button('prev','◀',tr('Anterior','Previous'),learnPage===0?'inactive':'')+'<span>'+(learnPage+1)+' / '+pages+'</span>'+button('next-page','▶',tr('Siguiente','Next'),learnPage+1===pages?'inactive':'')+'</div></main>';
 }
 function newQuestion(prev){
  q=createQuestion({content,state,mode,category,lang:state.settings.lang,previous:prev});
