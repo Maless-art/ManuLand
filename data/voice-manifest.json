@@ -91,6 +91,86 @@
     "hexágono": {
       "url": "./assets/audio/es/shapes/hexagon.mp3",
       "voice": "Beatriz"
+    },
+    "uno": {
+      "url": "./assets/audio/es/numbers/1.mp3",
+      "voice": "Beatriz"
+    },
+    "dos": {
+      "url": "./assets/audio/es/numbers/2.mp3",
+      "voice": "Beatriz"
+    },
+    "tres": {
+      "url": "./assets/audio/es/numbers/3.mp3",
+      "voice": "Beatriz"
+    },
+    "cuatro": {
+      "url": "./assets/audio/es/numbers/4.mp3",
+      "voice": "Beatriz"
+    },
+    "cinco": {
+      "url": "./assets/audio/es/numbers/5.mp3",
+      "voice": "Beatriz"
+    },
+    "seis": {
+      "url": "./assets/audio/es/numbers/6.mp3",
+      "voice": "Beatriz"
+    },
+    "siete": {
+      "url": "./assets/audio/es/numbers/7.mp3",
+      "voice": "Beatriz"
+    },
+    "ocho": {
+      "url": "./assets/audio/es/numbers/8.mp3",
+      "voice": "Beatriz"
+    },
+    "nueve": {
+      "url": "./assets/audio/es/numbers/9.mp3",
+      "voice": "Beatriz"
+    },
+    "diez": {
+      "url": "./assets/audio/es/numbers/10.mp3",
+      "voice": "Beatriz"
+    },
+    "once": {
+      "url": "./assets/audio/es/numbers/11.mp3",
+      "voice": "Beatriz"
+    },
+    "doce": {
+      "url": "./assets/audio/es/numbers/12.mp3",
+      "voice": "Beatriz"
+    },
+    "trece": {
+      "url": "./assets/audio/es/numbers/13.mp3",
+      "voice": "Beatriz"
+    },
+    "catorce": {
+      "url": "./assets/audio/es/numbers/14.mp3",
+      "voice": "Beatriz"
+    },
+    "quince": {
+      "url": "./assets/audio/es/numbers/15.mp3",
+      "voice": "Beatriz"
+    },
+    "dieciséis": {
+      "url": "./assets/audio/es/numbers/16.mp3",
+      "voice": "Beatriz"
+    },
+    "diecisiete": {
+      "url": "./assets/audio/es/numbers/17.mp3",
+      "voice": "Beatriz"
+    },
+    "dieciocho": {
+      "url": "./assets/audio/es/numbers/18.mp3",
+      "voice": "Beatriz"
+    },
+    "diecinueve": {
+      "url": "./assets/audio/es/numbers/19.mp3",
+      "voice": "Beatriz"
+    },
+    "veinte": {
+      "url": "./assets/audio/es/numbers/20.mp3",
+      "voice": "Beatriz"
     }
   },
   "en": {
@@ -184,6 +264,86 @@
     },
     "hexagon": {
       "url": "./assets/audio/en/shapes/hexagon.mp3",
+      "voice": "Belle B"
+    },
+    "one": {
+      "url": "./assets/audio/en/numbers/1.mp3",
+      "voice": "Belle B"
+    },
+    "two": {
+      "url": "./assets/audio/en/numbers/2.mp3",
+      "voice": "Belle B"
+    },
+    "three": {
+      "url": "./assets/audio/en/numbers/3.mp3",
+      "voice": "Belle B"
+    },
+    "four": {
+      "url": "./assets/audio/en/numbers/4.mp3",
+      "voice": "Belle B"
+    },
+    "five": {
+      "url": "./assets/audio/en/numbers/5.mp3",
+      "voice": "Belle B"
+    },
+    "six": {
+      "url": "./assets/audio/en/numbers/6.mp3",
+      "voice": "Belle B"
+    },
+    "seven": {
+      "url": "./assets/audio/en/numbers/7.mp3",
+      "voice": "Belle B"
+    },
+    "eight": {
+      "url": "./assets/audio/en/numbers/8.mp3",
+      "voice": "Belle B"
+    },
+    "nine": {
+      "url": "./assets/audio/en/numbers/9.mp3",
+      "voice": "Belle B"
+    },
+    "ten": {
+      "url": "./assets/audio/en/numbers/10.mp3",
+      "voice": "Belle B"
+    },
+    "eleven": {
+      "url": "./assets/audio/en/numbers/11.mp3",
+      "voice": "Belle B"
+    },
+    "twelve": {
+      "url": "./assets/audio/en/numbers/12.mp3",
+      "voice": "Belle B"
+    },
+    "thirteen": {
+      "url": "./assets/audio/en/numbers/13.mp3",
+      "voice": "Belle B"
+    },
+    "fourteen": {
+      "url": "./assets/audio/en/numbers/14.mp3",
+      "voice": "Belle B"
+    },
+    "fifteen": {
+      "url": "./assets/audio/en/numbers/15.mp3",
+      "voice": "Belle B"
+    },
+    "sixteen": {
+      "url": "./assets/audio/en/numbers/16.mp3",
+      "voice": "Belle B"
+    },
+    "seventeen": {
+      "url": "./assets/audio/en/numbers/17.mp3",
+      "voice": "Belle B"
+    },
+    "eighteen": {
+      "url": "./assets/audio/en/numbers/18.mp3",
+      "voice": "Belle B"
+    },
+    "nineteen": {
+      "url": "./assets/audio/en/numbers/19.mp3",
+      "voice": "Belle B"
+    },
+    "twenty": {
+      "url": "./assets/audio/en/numbers/20.mp3",
       "voice": "Belle B"
     }
   }
