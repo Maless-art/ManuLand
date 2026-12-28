@@ -1,6 +1,6 @@
-# ManuLand v0.1.1
+# ManuLand v0.2.0
 
-Prototipo educativo bilingüe creado para Manuelito. Aplicación web estática, sin backend, cuentas, publicidad ni dependencias de producción. El contenido inicial y la apariencia son provisionales.
+Prototipo educativo bilingüe creado para Manuelito. Aplicación web estática, sin backend, cuentas, publicidad ni dependencias de producción. Esta versión incorpora las voces naturales aprobadas: juguetona en español y narradora en inglés.
 
 ## Publicar en GitHub y Vercel
 
@@ -26,7 +26,7 @@ Instalar en iPhone/iPad: Safari → Compartir → Añadir a pantalla de inicio. 
 - Practicar: identificar un color, figura o numeral; respuestas aleatorias sin pistas textuales sobre los botones.
 - Abecedario: 27 letras en español/bilingüe y 26 en inglés. Aprender presenta mayúsculas y minúsculas juntas; Practicar pide identificar la mayúscula; Desafío pide identificar la minúscula. En bilingüe, Ñ se pronuncia en español y se explica en inglés que pertenece al abecedario español. La Ñ no aparece como pregunta ni distractor en modalidad solo inglés.
 - Desafío: seleccionar una combinación de color + figura, o el grupo de figuras con la cantidad solicitada. El mundo mixto alterna los tipos de preguntas.
-- Idioma: botón 🌎 ES + EN / ES / EN (cambia entre los tres). El modo bilingüe dice primero español y después inglés mediante las voces del dispositivo. El idioma se fija durante una pregunta para preservar la interpretación estadística. Se cambia desde el menú o panel parental.
+- Idioma: botón 🌎 ES + EN / ES / EN (cambia entre los tres). El modo bilingüe dice primero español y después inglés mediante grabaciones naturales precargadas (síntesis del dispositivo solo como respaldo). El idioma se fija durante una pregunta para preservar la interpretación estadística. Se cambia desde el menú o panel parental.
 - Altavoz junto a la pregunta: repetir; altavoz de cabecera: activar/desactivar voz.
 - Errores sin pérdida de estrellas ni tiempo límite. Se puede elegir de nuevo. Un acierto concede una estrella, terminar una ronda añade cinco estrellas. Continuar manualmente o esperar el siguiente ejercicio.
 - El panel parental se abre con ⚙ y una comprobación simple (7 + 8 = 15). No es autenticación ni seguridad real. Ajusta idioma, rango numérico, opciones (2–6), longitud de ronda (5/10/15), voz y adaptación.
@@ -57,19 +57,33 @@ data/letters.json           Letras y nombres bilingües
 js/content.js               Catálogo, traducciones y nombres numéricos
 js/engine.js                Generador y tipos de preguntas
 js/progress.js              Persistencia, métricas y selección adaptativa
-js/audio.js                 Síntesis de voz secuencial y cancelación
+js/audio.js                 Reproducción secuencial, resolución de grabaciones y respaldo TTS
+js/voice-bank.js            Índice de grabaciones por idioma
+assets/audio/es/            Banco de grabaciones en español (MP3)
+assets/audio/en/            Banco de grabaciones en inglés (MP3)
 js/app.js                   Navegación, interfaz y eventos
 assets/icons/               Íconos PWA provisionales
 tests/                      Pruebas unitarias e integración
 ```
 
-Los archivos de datos se pueden ampliar sin sustituir el motor. Conservar IDs de conceptos existentes para no desconectar el historial. Para agregar colores, editar colors.json; para figuras nuevas, añadir el registro y su estilo CSS. Para una nueva categoría, registrar la categoría y su catálogo, definir su renderizado y, si necesita una mecánica especial, añadir su generador; el sistema de intentos y adaptación es común. Los números se generan dinámicamente hasta 100; para superar 100 será necesario ampliar numberWords y los límites en data/numbers.json. Subir el número máximo no requiere editar código si es <= 100. Para cada versión, modificar CACHE en sw.js y el texto de versión y revisar ASSETS si se incorporan recursos.
+Los archivos de datos se pueden ampliar sin sustituir el motor. Las palabras nuevas sin grabación se leen mediante síntesis hasta agregar su recurso natural. Conservar IDs de conceptos existentes para no desconectar el historial. Para agregar colores, editar colors.json; para figuras nuevas, añadir el registro y su estilo CSS. Para una nueva categoría, registrar la categoría y su catálogo, definir su renderizado y, si necesita una mecánica especial, añadir su generador; el sistema de intentos y adaptación es común. Los números se generan dinámicamente hasta 100; para superar 100 será necesario ampliar numberWords y los límites en data/numbers.json. Subir el número máximo no requiere editar código si es <= 100. Para cada versión, modificar CACHE en sw.js y el texto de versión y revisar ASSETS si se incorporan recursos. Para los bancos de voz: scripts/plan.mjs organiza textos, scripts/pack-bank.py corta las grabaciones maestras, nivela los clips y los empaqueta en dos bancos MP3 y scripts/update-cache.mjs actualiza el precaché cuando se añade audio. El archivo AUDIO-RESULTS.json registra los cortes aceptados y omitidos; las grabaciones maestras no se incluyen en el ZIP de producción.
 
-## Actualización desde 0.1.0
+## Voces de ManuLand v0.2.0
 
-Sustituir todos los archivos de la raíz y desplegar en el mismo proyecto/dominio. Se mantiene la clave localStorage, por lo que el progreso anterior se conserva en el mismo navegador/origen si no se borran los datos. Tras desplegar, cerrar y volver a abrir la PWA, o recargar nuevamente si aún aparece v0.1.0.
+- 136 clips en español y 127 en inglés, 263 en total, agrupados por idioma en dos sprites MP3 con índice de offsets. No es necesario subir cientos de archivos.
+- AudioContext decodifica los bancos y reproduce solo el segmento solicitado. Se priorizan frases completas y se construyen preguntas dinámicas con una secuencia de clips (números compuestos, color + forma, letras).
+- Las 100 cifras se cubren con unidades, 1–30, decenas y cien. Los números del 31 en adelante se pueden componer con clips naturales.
+- Cuatro felicitaciones y dos mensajes de ánimo; se espera la finalización de la locución antes de avanzar, con un tiempo máximo de respaldo.
+- Las pruebas verifican el mapeo y la reproducción simulada, no la pronunciación audible. Confirmar en iPhone/tablet que las voces y frases coinciden, especialmente el inglés.
+- El archivo scripts/voice-plan.json contiene el guion con marcas de tiempo, incluyendo los bloques correctivos. No contiene IDs privados ni rutas de grabaciones maestras.
+
+## Actualización desde 0.1.0 o 0.1.1
+
+Sustituir todos los archivos de la raíz y desplegar en el mismo proyecto/dominio. Se mantiene la clave localStorage, por lo que el progreso anterior se conserva en el mismo navegador/origen si no se borran los datos. Tras desplegar, cerrar y volver a abrir la PWA, o recargar nuevamente si aún aparece una versión anterior.
 
 ## Pruebas y limitaciones
+
+Se añade prueba de resolución de audio natural, cobertura de números y preguntas, reproducción bilingüe y cancelación simuladas.
 
 Ejecutar `npm test` (Node 18+). No es necesario instalar dependencias para esas pruebas.
 - Pruebas de catálogo y traducciones, generación aleatoria, intentos/duplicados, pesos, estadísticas y persistencia.
@@ -87,7 +101,8 @@ Ejecutar `npm test` (Node 18+). No es necesario instalar dependencias para esas 
 7. Probar con Manuelito y ajustar dificultad, colores, tamaño, voces y ritmo.
 
 ### Alcance del prototipo
-- Voces del sistema: no incluye archivos de audio grabados ni garantiza la disponibilidad offline de una voz; algunos equipos necesitan descargar voces o usan síntesis remota. La interfaz y preguntas sí se diseñaron para precaché offline.
+- Las voces naturales se reproducen desde MP3 incluidos en la caché offline. Se priorizan frases completas y se combinan fragmentos para preguntas dinámicas (por ejemplo, números compuestos y color + figura). Si falta algún fragmento o hay un error de reproducción, la pregunta completa se lee mediante las voces del dispositivo. La síntesis de respaldo puede requerir internet.
+- Se validaron técnicamente los cortes y niveles; el entorno no permite escuchar los masters, por lo que la comprobación auditiva y de pronunciación debe hacerse en la tablet. Esta versión sigue siendo un prototipo.
 - Gráficos temporales en CSS con sombreado, emojis e icono provisional. No incluye avatar personalizado, mascotas, música, habitación virtual, medallas ni ilustraciones 3D finales.
 - No incluye arrastrar/ordenar/emparejar, solo exploración y selección de respuestas, con desafíos combinados y de conteo. Cantidades altas pueden resultar difíciles de distinguir en pantallas pequeñas.
 - La selección y configuración son locales; los porcentajes se calculan sobre los intentos guardados, no diagnósticos. Se recomienda supervisión adulta.

@@ -1,0 +1,1863 @@
+[
+  {
+    "batch": "en-bank-1",
+    "key": "beige",
+    "reason": "possible boundary overlap"
+  },
+  {
+    "batch": "en-correct-1",
+    "key": "red",
+    "reason": "possible boundary overlap"
+  },
+  {
+    "batch": "en-correct-1",
+    "key": "diamond",
+    "reason": "possible boundary overlap"
+  },
+  {
+    "batch": "en-correct-1",
+    "key": "hexagon",
+    "reason": "possible boundary overlap"
+  },
+  {
+    "batch": "es-bank-1",
+    "key": "rojo",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 0.0,
+    "duration": 1.55
+  },
+  {
+    "batch": "es-bank-1",
+    "key": "roja",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 1.67,
+    "duration": 1.63
+  },
+  {
+    "batch": "es-bank-1",
+    "key": "azul",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 3.42,
+    "duration": 1.59
+  },
+  {
+    "batch": "es-bank-1",
+    "key": "amarillo",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 5.13,
+    "duration": 1.65
+  },
+  {
+    "batch": "es-bank-1",
+    "key": "amarilla",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 6.9,
+    "duration": 1.61
+  },
+  {
+    "batch": "es-bank-1",
+    "key": "verde",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 8.63,
+    "duration": 1.67
+  },
+  {
+    "batch": "es-bank-1",
+    "key": "naranja",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 10.42,
+    "duration": 1.65
+  },
+  {
+    "batch": "es-bank-1",
+    "key": "morado",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 12.19,
+    "duration": 1.65
+  },
+  {
+    "batch": "es-bank-1",
+    "key": "morada",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 13.96,
+    "duration": 1.61
+  },
+  {
+    "batch": "es-bank-1",
+    "key": "rosado",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 15.69,
+    "duration": 1.65
+  },
+  {
+    "batch": "es-bank-1",
+    "key": "rosada",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 17.46,
+    "duration": 1.59
+  },
+  {
+    "batch": "es-bank-1",
+    "key": "marrón",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 19.17,
+    "duration": 1.67
+  },
+  {
+    "batch": "es-bank-1",
+    "key": "negro",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 20.96,
+    "duration": 1.71
+  },
+  {
+    "batch": "es-bank-1",
+    "key": "negra",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 22.79,
+    "duration": 1.67
+  },
+  {
+    "batch": "es-bank-1",
+    "key": "blanco",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 24.58,
+    "duration": 1.67
+  },
+  {
+    "batch": "es-bank-1",
+    "key": "blanca",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 26.37,
+    "duration": 1.59
+  },
+  {
+    "batch": "es-bank-1",
+    "key": "gris",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 28.08,
+    "duration": 1.67
+  },
+  {
+    "batch": "es-bank-1",
+    "key": "celeste",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 29.87,
+    "duration": 1.63
+  },
+  {
+    "batch": "es-bank-1",
+    "key": "beige",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 31.62,
+    "duration": 1.63
+  },
+  {
+    "batch": "es-bank-1",
+    "key": "círculo",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 33.37,
+    "duration": 1.67
+  },
+  {
+    "batch": "es-bank-1",
+    "key": "círculos",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 35.16,
+    "duration": 1.49
+  },
+  {
+    "batch": "es-bank-1",
+    "key": "cuadrado",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 36.77,
+    "duration": 1.57
+  },
+  {
+    "batch": "es-bank-1",
+    "key": "cuadrados",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 38.46,
+    "duration": 1.55
+  },
+  {
+    "batch": "es-bank-1",
+    "key": "triángulo",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 40.13,
+    "duration": 1.67
+  },
+  {
+    "batch": "es-bank-1",
+    "key": "triángulos",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 41.92,
+    "duration": 1.57
+  },
+  {
+    "batch": "es-bank-1",
+    "key": "rectángulo",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 43.61,
+    "duration": 1.63
+  },
+  {
+    "batch": "es-bank-1",
+    "key": "estrella",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 45.36,
+    "duration": 1.65
+  },
+  {
+    "batch": "es-bank-1",
+    "key": "corazón",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 47.13,
+    "duration": 1.67
+  },
+  {
+    "batch": "es-bank-1",
+    "key": "óvalo",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 48.92,
+    "duration": 1.67
+  },
+  {
+    "batch": "es-bank-1",
+    "key": "rombo",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 50.71,
+    "duration": 1.65
+  },
+  {
+    "batch": "es-bank-1",
+    "key": "pentágono",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 52.48,
+    "duration": 1.65
+  },
+  {
+    "batch": "es-bank-1",
+    "key": "hexágono",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 54.25,
+    "duration": 1.63
+  },
+  {
+    "batch": "es-bank-1",
+    "key": "letra a",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 56.0,
+    "duration": 2.05
+  },
+  {
+    "batch": "es-bank-1",
+    "key": "letra be",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 58.17,
+    "duration": 2.09
+  },
+  {
+    "batch": "es-bank-1",
+    "key": "letra ce",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 60.38,
+    "duration": 1.99
+  },
+  {
+    "batch": "es-bank-1",
+    "key": "letra de",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 62.49,
+    "duration": 2.07
+  },
+  {
+    "batch": "es-bank-1",
+    "key": "letra e",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 64.68,
+    "duration": 2.09
+  },
+  {
+    "batch": "es-bank-1",
+    "key": "letra efe",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 66.89,
+    "duration": 2.15
+  },
+  {
+    "batch": "es-bank-1",
+    "key": "letra ge",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 69.16,
+    "duration": 2.13
+  },
+  {
+    "batch": "es-bank-2",
+    "key": "letra hache",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 71.41,
+    "duration": 2.19
+  },
+  {
+    "batch": "es-bank-2",
+    "key": "letra i",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 73.72,
+    "duration": 2.09
+  },
+  {
+    "batch": "es-bank-2",
+    "key": "letra jota",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 75.93,
+    "duration": 2.17
+  },
+  {
+    "batch": "es-bank-2",
+    "key": "letra ka",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 78.22,
+    "duration": 2.09
+  },
+  {
+    "batch": "es-bank-2",
+    "key": "letra ele",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 80.43,
+    "duration": 2.15
+  },
+  {
+    "batch": "es-bank-2",
+    "key": "letra eme",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 82.7,
+    "duration": 2.13
+  },
+  {
+    "batch": "es-bank-2",
+    "key": "letra ene",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 84.95,
+    "duration": 2.09
+  },
+  {
+    "batch": "es-bank-2",
+    "key": "letra eñe",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 87.16,
+    "duration": 2.13
+  },
+  {
+    "batch": "es-bank-2",
+    "key": "letra o",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 89.41,
+    "duration": 2.13
+  },
+  {
+    "batch": "es-bank-2",
+    "key": "letra pe",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 91.66,
+    "duration": 2.05
+  },
+  {
+    "batch": "es-bank-2",
+    "key": "letra cu",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 93.83,
+    "duration": 2.13
+  },
+  {
+    "batch": "es-bank-2",
+    "key": "letra erre",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 96.08,
+    "duration": 2.11
+  },
+  {
+    "batch": "es-bank-2",
+    "key": "letra ese",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 98.31,
+    "duration": 2.11
+  },
+  {
+    "batch": "es-bank-2",
+    "key": "letra te",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 100.54,
+    "duration": 2.09
+  },
+  {
+    "batch": "es-bank-2",
+    "key": "letra u",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 102.75,
+    "duration": 2.05
+  },
+  {
+    "batch": "es-bank-2",
+    "key": "letra uve",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 104.92,
+    "duration": 2.21
+  },
+  {
+    "batch": "es-bank-2",
+    "key": "letra doble u",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 107.25,
+    "duration": 2.15
+  },
+  {
+    "batch": "es-bank-2",
+    "key": "letra equis",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 109.52,
+    "duration": 2.23
+  },
+  {
+    "batch": "es-bank-2",
+    "key": "letra ye",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 111.87,
+    "duration": 2.13
+  },
+  {
+    "batch": "es-bank-2",
+    "key": "letra zeta",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 114.12,
+    "duration": 2.07
+  },
+  {
+    "batch": "es-bank-2",
+    "key": "uno",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 116.31,
+    "duration": 0.53
+  },
+  {
+    "batch": "es-bank-2",
+    "key": "dos",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 116.96,
+    "duration": 0.63
+  },
+  {
+    "batch": "es-bank-2",
+    "key": "tres",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 117.71,
+    "duration": 0.59
+  },
+  {
+    "batch": "es-bank-2",
+    "key": "cuatro",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 118.42,
+    "duration": 0.71
+  },
+  {
+    "batch": "es-bank-2",
+    "key": "cinco",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 119.25,
+    "duration": 0.77
+  },
+  {
+    "batch": "es-bank-2",
+    "key": "seis",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 120.14,
+    "duration": 0.75
+  },
+  {
+    "batch": "es-bank-2",
+    "key": "siete",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 121.01,
+    "duration": 0.77
+  },
+  {
+    "batch": "es-bank-2",
+    "key": "ocho",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 121.9,
+    "duration": 0.63
+  },
+  {
+    "batch": "es-bank-2",
+    "key": "nueve",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 122.65,
+    "duration": 0.73
+  },
+  {
+    "batch": "es-bank-2",
+    "key": "diez",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 123.5,
+    "duration": 0.65
+  },
+  {
+    "batch": "es-bank-2",
+    "key": "once",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 124.27,
+    "duration": 0.73
+  },
+  {
+    "batch": "es-bank-2",
+    "key": "doce",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 125.12,
+    "duration": 0.81
+  },
+  {
+    "batch": "es-bank-2",
+    "key": "trece",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 126.05,
+    "duration": 0.73
+  },
+  {
+    "batch": "es-bank-2",
+    "key": "catorce",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 126.9,
+    "duration": 0.91
+  },
+  {
+    "batch": "es-bank-2",
+    "key": "quince",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 127.93,
+    "duration": 0.73
+  },
+  {
+    "batch": "es-bank-2",
+    "key": "dieciséis",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 128.78,
+    "duration": 1.11
+  },
+  {
+    "batch": "es-bank-2",
+    "key": "diecisiete",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 130.01,
+    "duration": 1.13
+  },
+  {
+    "batch": "es-bank-2",
+    "key": "dieciocho",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 131.26,
+    "duration": 1.11
+  },
+  {
+    "batch": "es-bank-3",
+    "key": "diecinueve",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 132.49,
+    "duration": 1.69
+  },
+  {
+    "batch": "es-bank-3",
+    "key": "veinte",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 134.3,
+    "duration": 1.79
+  },
+  {
+    "batch": "es-bank-3",
+    "key": "veintiuno",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 136.21,
+    "duration": 1.83
+  },
+  {
+    "batch": "es-bank-3",
+    "key": "veintidós",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 138.16,
+    "duration": 1.75
+  },
+  {
+    "batch": "es-bank-3",
+    "key": "veintitrés",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 140.03,
+    "duration": 1.85
+  },
+  {
+    "batch": "es-bank-3",
+    "key": "veinticuatro",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 142.0,
+    "duration": 1.83
+  },
+  {
+    "batch": "es-bank-3",
+    "key": "veinticinco",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 143.95,
+    "duration": 1.83
+  },
+  {
+    "batch": "es-bank-3",
+    "key": "veintiséis",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 145.9,
+    "duration": 1.79
+  },
+  {
+    "batch": "es-bank-3",
+    "key": "veintisiete",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 147.81,
+    "duration": 1.77
+  },
+  {
+    "batch": "es-bank-3",
+    "key": "veintiocho",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 149.7,
+    "duration": 1.81
+  },
+  {
+    "batch": "es-bank-3",
+    "key": "veintinueve",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 151.63,
+    "duration": 1.77
+  },
+  {
+    "batch": "es-bank-3",
+    "key": "treinta",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 153.52,
+    "duration": 1.65
+  },
+  {
+    "batch": "es-bank-3",
+    "key": "cuarenta",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 155.29,
+    "duration": 1.75
+  },
+  {
+    "batch": "es-bank-3",
+    "key": "cincuenta",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 157.16,
+    "duration": 1.65
+  },
+  {
+    "batch": "es-bank-3",
+    "key": "sesenta",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 158.93,
+    "duration": 1.83
+  },
+  {
+    "batch": "es-bank-3",
+    "key": "setenta",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 160.88,
+    "duration": 1.81
+  },
+  {
+    "batch": "es-bank-3",
+    "key": "ochenta",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 162.81,
+    "duration": 1.73
+  },
+  {
+    "batch": "es-bank-3",
+    "key": "noventa",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 164.66,
+    "duration": 1.75
+  },
+  {
+    "batch": "es-bank-3",
+    "key": "cien",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 166.53,
+    "duration": 1.71
+  },
+  {
+    "batch": "es-bank-3",
+    "key": "encuentra el",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 168.36,
+    "duration": 2.17
+  },
+  {
+    "batch": "es-bank-3",
+    "key": "encuentra la",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 170.65,
+    "duration": 2.09
+  },
+  {
+    "batch": "es-bank-3",
+    "key": "encuentra el color",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 172.86,
+    "duration": 2.19
+  },
+  {
+    "batch": "es-bank-3",
+    "key": "encuentra el número",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 175.17,
+    "duration": 2.13
+  },
+  {
+    "batch": "es-bank-3",
+    "key": "encuentra",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 177.42,
+    "duration": 1.81
+  },
+  {
+    "batch": "es-bank-3",
+    "key": "minúscula",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 179.35,
+    "duration": 1.85
+  },
+  {
+    "batch": "es-bank-3",
+    "key": "encuentra el color rojo",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 181.32,
+    "duration": 2.75
+  },
+  {
+    "batch": "es-bank-3",
+    "key": "encuentra el color azul",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 184.19,
+    "duration": 2.75
+  },
+  {
+    "batch": "es-bank-3",
+    "key": "encuentra el color amarillo",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 187.06,
+    "duration": 2.75
+  },
+  {
+    "batch": "es-bank-3",
+    "key": "encuentra el color verde",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 189.93,
+    "duration": 2.73
+  },
+  {
+    "batch": "es-bank-3",
+    "key": "encuentra el color naranja",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 192.78,
+    "duration": 2.71
+  },
+  {
+    "batch": "es-bank-3",
+    "key": "encuentra el color morado",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 195.61,
+    "duration": 2.67
+  },
+  {
+    "batch": "es-bank-3",
+    "key": "encuentra el color rosado",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 198.4,
+    "duration": 2.73
+  },
+  {
+    "batch": "es-bank-3",
+    "key": "encuentra el color marrón",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 201.25,
+    "duration": 2.69
+  },
+  {
+    "batch": "es-bank-3",
+    "key": "encuentra el color negro",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 204.06,
+    "duration": 2.73
+  },
+  {
+    "batch": "es-bank-3",
+    "key": "encuentra el color blanco",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 206.91,
+    "duration": 2.77
+  },
+  {
+    "batch": "es-bank-3",
+    "key": "encuentra el color gris",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 209.8,
+    "duration": 2.67
+  },
+  {
+    "batch": "es-bank-4",
+    "key": "encuentra el color celeste",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 212.59,
+    "duration": 2.71
+  },
+  {
+    "batch": "es-bank-4",
+    "key": "encuentra el color beige",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 215.42,
+    "duration": 2.67
+  },
+  {
+    "batch": "es-bank-4",
+    "key": "encuentra el círculo",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 218.21,
+    "duration": 2.01
+  },
+  {
+    "batch": "es-bank-4",
+    "key": "encuentra el cuadrado",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 220.34,
+    "duration": 1.95
+  },
+  {
+    "batch": "es-bank-4",
+    "key": "encuentra el triángulo",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 222.41,
+    "duration": 2.01
+  },
+  {
+    "batch": "es-bank-4",
+    "key": "encuentra el rectángulo",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 224.54,
+    "duration": 2.11
+  },
+  {
+    "batch": "es-bank-4",
+    "key": "encuentra la estrella",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 226.77,
+    "duration": 1.95
+  },
+  {
+    "batch": "es-bank-4",
+    "key": "encuentra el corazón",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 228.84,
+    "duration": 2.05
+  },
+  {
+    "batch": "es-bank-4",
+    "key": "encuentra el óvalo",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 231.01,
+    "duration": 2.01
+  },
+  {
+    "batch": "es-bank-4",
+    "key": "encuentra el rombo",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 233.14,
+    "duration": 1.99
+  },
+  {
+    "batch": "es-bank-4",
+    "key": "encuentra el pentágono",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 235.25,
+    "duration": 2.07
+  },
+  {
+    "batch": "es-bank-4",
+    "key": "encuentra el hexágono",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 237.44,
+    "duration": 2.05
+  },
+  {
+    "batch": "es-bank-4",
+    "key": "muy bien manuelito",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 239.61,
+    "duration": 1.99
+  },
+  {
+    "batch": "es-bank-4",
+    "key": "excelente manuelito",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 241.72,
+    "duration": 2.03
+  },
+  {
+    "batch": "es-bank-4",
+    "key": "fantástico",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 243.87,
+    "duration": 1.63
+  },
+  {
+    "batch": "es-bank-4",
+    "key": "lo hiciste genial",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 245.62,
+    "duration": 2.11
+  },
+  {
+    "batch": "es-bank-4",
+    "key": "lo lograste manuelito",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 247.85,
+    "duration": 2.03
+  },
+  {
+    "batch": "es-bank-4",
+    "key": "inténtalo otra vez",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 250.0,
+    "duration": 2.05
+  },
+  {
+    "batch": "es-bank-4",
+    "key": "vamos tú puedes",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 252.17,
+    "duration": 2.09
+  },
+  {
+    "batch": "es-bank-4",
+    "key": "encuentra el triángulo azul",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 254.38,
+    "duration": 2.67
+  },
+  {
+    "batch": "es-bank-4",
+    "key": "y",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 257.17,
+    "duration": 1.61
+  },
+  {
+    "batch": "es-bank-4",
+    "key": "un",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 258.9,
+    "duration": 1.55
+  },
+  {
+    "batch": "es-bank-4",
+    "key": "veintiún",
+    "file": "./assets/audio/es/manuland-es.mp3",
+    "start": 260.57,
+    "duration": 1.63
+  },
+  {
+    "batch": "en-bank-1",
+    "key": "red",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 0.0,
+    "duration": 1.57
+  },
+  {
+    "batch": "en-bank-1",
+    "key": "blue",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 1.69,
+    "duration": 1.61
+  },
+  {
+    "batch": "en-bank-1",
+    "key": "yellow",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 3.42,
+    "duration": 1.51
+  },
+  {
+    "batch": "en-bank-1",
+    "key": "green",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 5.05,
+    "duration": 1.65
+  },
+  {
+    "batch": "en-correct-1",
+    "key": "orange",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 6.82,
+    "duration": 1.67
+  },
+  {
+    "batch": "en-bank-1",
+    "key": "purple",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 8.61,
+    "duration": 1.65
+  },
+  {
+    "batch": "en-bank-1",
+    "key": "pink",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 10.38,
+    "duration": 1.57
+  },
+  {
+    "batch": "en-bank-1",
+    "key": "brown",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 12.07,
+    "duration": 1.63
+  },
+  {
+    "batch": "en-correct-1",
+    "key": "black",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 13.82,
+    "duration": 1.71
+  },
+  {
+    "batch": "en-bank-1",
+    "key": "white",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 15.65,
+    "duration": 1.67
+  },
+  {
+    "batch": "en-bank-1",
+    "key": "gray",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 17.44,
+    "duration": 1.67
+  },
+  {
+    "batch": "en-bank-1",
+    "key": "light blue",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 19.23,
+    "duration": 2.19
+  },
+  {
+    "batch": "en-bank-1",
+    "key": "circle",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 21.54,
+    "duration": 0.61
+  },
+  {
+    "batch": "en-bank-1",
+    "key": "circles",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 22.27,
+    "duration": 0.69
+  },
+  {
+    "batch": "en-bank-1",
+    "key": "square",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 23.08,
+    "duration": 0.65
+  },
+  {
+    "batch": "en-bank-1",
+    "key": "squares",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 23.85,
+    "duration": 0.79
+  },
+  {
+    "batch": "en-bank-1",
+    "key": "triangle",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 24.76,
+    "duration": 0.65
+  },
+  {
+    "batch": "en-bank-1",
+    "key": "triangles",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 25.53,
+    "duration": 0.63
+  },
+  {
+    "batch": "en-bank-1",
+    "key": "rectangle",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 26.28,
+    "duration": 0.79
+  },
+  {
+    "batch": "en-bank-1",
+    "key": "star",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 27.19,
+    "duration": 0.59
+  },
+  {
+    "batch": "en-bank-1",
+    "key": "heart",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 27.9,
+    "duration": 0.43
+  },
+  {
+    "batch": "en-bank-1",
+    "key": "oval",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 28.45,
+    "duration": 0.57
+  },
+  {
+    "batch": "en-bank-1",
+    "key": "diamond",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 29.14,
+    "duration": 0.59
+  },
+  {
+    "batch": "en-bank-1",
+    "key": "pentagon",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 29.85,
+    "duration": 0.79
+  },
+  {
+    "batch": "en-bank-1",
+    "key": "hexagon",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 30.76,
+    "duration": 1.61
+  },
+  {
+    "batch": "en-bank-1",
+    "key": "letter a",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 32.49,
+    "duration": 1.57
+  },
+  {
+    "batch": "en-bank-1",
+    "key": "letter b",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 34.18,
+    "duration": 1.73
+  },
+  {
+    "batch": "en-bank-1",
+    "key": "letter c",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 36.03,
+    "duration": 1.57
+  },
+  {
+    "batch": "en-bank-1",
+    "key": "letter d",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 37.72,
+    "duration": 1.73
+  },
+  {
+    "batch": "en-bank-1",
+    "key": "letter e",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 39.57,
+    "duration": 1.73
+  },
+  {
+    "batch": "en-bank-1",
+    "key": "letter f",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 41.42,
+    "duration": 1.63
+  },
+  {
+    "batch": "en-bank-1",
+    "key": "letter g",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 43.17,
+    "duration": 2.09
+  },
+  {
+    "batch": "en-bank-1",
+    "key": "letter h",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 45.38,
+    "duration": 2.17
+  },
+  {
+    "batch": "en-bank-1",
+    "key": "letter i",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 47.67,
+    "duration": 2.15
+  },
+  {
+    "batch": "en-bank-1",
+    "key": "letter j",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 49.94,
+    "duration": 2.03
+  },
+  {
+    "batch": "en-bank-1",
+    "key": "letter k",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 52.09,
+    "duration": 2.05
+  },
+  {
+    "batch": "en-bank-1",
+    "key": "letter l",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 54.26,
+    "duration": 2.09
+  },
+  {
+    "batch": "en-bank-1",
+    "key": "letter m",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 56.47,
+    "duration": 2.07
+  },
+  {
+    "batch": "en-bank-2",
+    "key": "letter n",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 58.66,
+    "duration": 2.13
+  },
+  {
+    "batch": "en-bank-2",
+    "key": "letter o",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 60.91,
+    "duration": 2.05
+  },
+  {
+    "batch": "en-bank-2",
+    "key": "letter p",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 63.08,
+    "duration": 2.07
+  },
+  {
+    "batch": "en-bank-2",
+    "key": "letter q",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 65.27,
+    "duration": 2.17
+  },
+  {
+    "batch": "en-bank-2",
+    "key": "letter r",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 67.56,
+    "duration": 2.15
+  },
+  {
+    "batch": "en-bank-2",
+    "key": "letter s",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 69.83,
+    "duration": 2.27
+  },
+  {
+    "batch": "en-bank-2",
+    "key": "letter t",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 72.22,
+    "duration": 2.09
+  },
+  {
+    "batch": "en-bank-2",
+    "key": "letter u",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 74.43,
+    "duration": 2.11
+  },
+  {
+    "batch": "en-bank-2",
+    "key": "letter v",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 76.66,
+    "duration": 2.09
+  },
+  {
+    "batch": "en-bank-2",
+    "key": "letter w",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 78.87,
+    "duration": 2.15
+  },
+  {
+    "batch": "en-bank-2",
+    "key": "letter x",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 81.14,
+    "duration": 2.29
+  },
+  {
+    "batch": "en-bank-2",
+    "key": "letter y",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 83.55,
+    "duration": 2.15
+  },
+  {
+    "batch": "en-bank-2",
+    "key": "letter z",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 85.82,
+    "duration": 2.03
+  },
+  {
+    "batch": "en-bank-2",
+    "key": "this letter belongs to the spanish alphabet",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 87.97,
+    "duration": 2.71
+  },
+  {
+    "batch": "en-bank-2",
+    "key": "spanish letter n with a tilde",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 90.8,
+    "duration": 2.61
+  },
+  {
+    "batch": "en-correct-2",
+    "key": "one",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 93.53,
+    "duration": 1.69
+  },
+  {
+    "batch": "en-correct-2",
+    "key": "two",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 95.34,
+    "duration": 1.73
+  },
+  {
+    "batch": "en-bank-2",
+    "key": "three",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 97.19,
+    "duration": 0.67
+  },
+  {
+    "batch": "en-bank-2",
+    "key": "four",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 97.98,
+    "duration": 0.51
+  },
+  {
+    "batch": "en-bank-2",
+    "key": "five",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 98.61,
+    "duration": 0.57
+  },
+  {
+    "batch": "en-bank-2",
+    "key": "six",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 99.3,
+    "duration": 0.81
+  },
+  {
+    "batch": "en-bank-2",
+    "key": "seven",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 100.23,
+    "duration": 0.75
+  },
+  {
+    "batch": "en-bank-2",
+    "key": "eight",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 101.1,
+    "duration": 0.63
+  },
+  {
+    "batch": "en-bank-2",
+    "key": "nine",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 101.85,
+    "duration": 0.81
+  },
+  {
+    "batch": "en-correct-2",
+    "key": "ten",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 102.78,
+    "duration": 1.69
+  },
+  {
+    "batch": "en-bank-2",
+    "key": "eleven",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 104.59,
+    "duration": 0.61
+  },
+  {
+    "batch": "en-correct-2",
+    "key": "twelve",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 105.32,
+    "duration": 1.67
+  },
+  {
+    "batch": "en-correct-2",
+    "key": "thirteen",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 107.11,
+    "duration": 1.71
+  },
+  {
+    "batch": "en-correct-2",
+    "key": "fourteen",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 108.94,
+    "duration": 1.77
+  },
+  {
+    "batch": "en-bank-2",
+    "key": "fifteen",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 110.83,
+    "duration": 0.73
+  },
+  {
+    "batch": "en-bank-2",
+    "key": "sixteen",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 111.68,
+    "duration": 0.99
+  },
+  {
+    "batch": "en-correct-2",
+    "key": "seventeen",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 112.79,
+    "duration": 1.93
+  },
+  {
+    "batch": "en-bank-2",
+    "key": "eighteen",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 114.84,
+    "duration": 0.89
+  },
+  {
+    "batch": "en-correct-2",
+    "key": "nineteen",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 115.85,
+    "duration": 1.83
+  },
+  {
+    "batch": "en-bank-2",
+    "key": "twenty",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 117.8,
+    "duration": 0.79
+  },
+  {
+    "batch": "en-correct-2",
+    "key": "twenty one",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 118.71,
+    "duration": 1.83
+  },
+  {
+    "batch": "en-bank-2",
+    "key": "twenty two",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 120.66,
+    "duration": 1.01
+  },
+  {
+    "batch": "en-bank-2",
+    "key": "twenty three",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 121.79,
+    "duration": 0.97
+  },
+  {
+    "batch": "en-bank-3",
+    "key": "twenty four",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 122.88,
+    "duration": 1.67
+  },
+  {
+    "batch": "en-bank-3",
+    "key": "twenty five",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 124.67,
+    "duration": 1.61
+  },
+  {
+    "batch": "en-bank-3",
+    "key": "twenty six",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 126.4,
+    "duration": 1.63
+  },
+  {
+    "batch": "en-bank-3",
+    "key": "twenty seven",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 128.15,
+    "duration": 1.57
+  },
+  {
+    "batch": "en-bank-3",
+    "key": "twenty eight",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 129.84,
+    "duration": 1.67
+  },
+  {
+    "batch": "en-bank-3",
+    "key": "twenty nine",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 131.63,
+    "duration": 1.61
+  },
+  {
+    "batch": "en-bank-3",
+    "key": "thirty",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 133.36,
+    "duration": 1.61
+  },
+  {
+    "batch": "en-bank-3",
+    "key": "forty",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 135.09,
+    "duration": 1.59
+  },
+  {
+    "batch": "en-bank-3",
+    "key": "fifty",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 136.8,
+    "duration": 1.65
+  },
+  {
+    "batch": "en-bank-3",
+    "key": "sixty",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 138.57,
+    "duration": 1.65
+  },
+  {
+    "batch": "en-bank-3",
+    "key": "seventy",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 140.34,
+    "duration": 1.75
+  },
+  {
+    "batch": "en-bank-3",
+    "key": "eighty",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 142.21,
+    "duration": 1.73
+  },
+  {
+    "batch": "en-bank-3",
+    "key": "ninety",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 144.06,
+    "duration": 1.69
+  },
+  {
+    "batch": "en-bank-3",
+    "key": "one hundred",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 145.87,
+    "duration": 2.07
+  },
+  {
+    "batch": "en-bank-3",
+    "key": "find the",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 148.06,
+    "duration": 1.89
+  },
+  {
+    "batch": "en-bank-3",
+    "key": "find the color",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 150.07,
+    "duration": 2.03
+  },
+  {
+    "batch": "en-bank-3",
+    "key": "find number",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 152.22,
+    "duration": 2.15
+  },
+  {
+    "batch": "en-bank-3",
+    "key": "find",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 154.49,
+    "duration": 1.49
+  },
+  {
+    "batch": "en-bank-3",
+    "key": "find the lowercase",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 156.1,
+    "duration": 2.25
+  },
+  {
+    "batch": "en-bank-3",
+    "key": "find the color red",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 158.47,
+    "duration": 1.85
+  },
+  {
+    "batch": "en-bank-3",
+    "key": "find the color blue",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 160.44,
+    "duration": 2.35
+  },
+  {
+    "batch": "en-bank-3",
+    "key": "find the color yellow",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 162.91,
+    "duration": 2.43
+  },
+  {
+    "batch": "en-bank-3",
+    "key": "find the color green",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 165.46,
+    "duration": 2.57
+  },
+  {
+    "batch": "en-bank-3",
+    "key": "find the color orange",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 168.15,
+    "duration": 2.49
+  },
+  {
+    "batch": "en-bank-3",
+    "key": "find the color purple",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 170.76,
+    "duration": 2.51
+  },
+  {
+    "batch": "en-bank-3",
+    "key": "find the color pink",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 173.39,
+    "duration": 2.37
+  },
+  {
+    "batch": "en-bank-3",
+    "key": "find the color brown",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 175.88,
+    "duration": 2.61
+  },
+  {
+    "batch": "en-bank-3",
+    "key": "find the color black",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 178.61,
+    "duration": 2.45
+  },
+  {
+    "batch": "en-bank-3",
+    "key": "find the color white",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 181.18,
+    "duration": 2.57
+  },
+  {
+    "batch": "en-bank-3",
+    "key": "find the color gray",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 183.87,
+    "duration": 2.61
+  },
+  {
+    "batch": "en-bank-3",
+    "key": "find the color light blue",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 186.6,
+    "duration": 2.73
+  },
+  {
+    "batch": "en-bank-3",
+    "key": "find the color beige",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 189.45,
+    "duration": 2.63
+  },
+  {
+    "batch": "en-bank-3",
+    "key": "find the circle",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 192.2,
+    "duration": 2.05
+  },
+  {
+    "batch": "en-bank-3",
+    "key": "find the square",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 194.37,
+    "duration": 1.81
+  },
+  {
+    "batch": "en-bank-3",
+    "key": "find the triangle",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 196.3,
+    "duration": 2.17
+  },
+  {
+    "batch": "en-bank-4",
+    "key": "find the rectangle",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 198.59,
+    "duration": 2.05
+  },
+  {
+    "batch": "en-bank-4",
+    "key": "find the star",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 200.76,
+    "duration": 2.01
+  },
+  {
+    "batch": "en-bank-4",
+    "key": "find the heart",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 202.89,
+    "duration": 2.05
+  },
+  {
+    "batch": "en-bank-4",
+    "key": "find the oval",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 205.06,
+    "duration": 2.05
+  },
+  {
+    "batch": "en-bank-4",
+    "key": "find the diamond",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 207.23,
+    "duration": 2.09
+  },
+  {
+    "batch": "en-bank-4",
+    "key": "find the pentagon",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 209.44,
+    "duration": 2.11
+  },
+  {
+    "batch": "en-bank-4",
+    "key": "find the hexagon",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 211.67,
+    "duration": 2.15
+  },
+  {
+    "batch": "en-bank-4",
+    "key": "great job manuelito",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 213.94,
+    "duration": 2.05
+  },
+  {
+    "batch": "en-bank-4",
+    "key": "excellent manuelito",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 216.11,
+    "duration": 2.09
+  },
+  {
+    "batch": "en-bank-4",
+    "key": "fantastic",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 218.32,
+    "duration": 1.69
+  },
+  {
+    "batch": "en-bank-4",
+    "key": "you did great",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 220.13,
+    "duration": 1.89
+  },
+  {
+    "batch": "en-bank-4",
+    "key": "you did it manuelito",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 222.14,
+    "duration": 2.61
+  },
+  {
+    "batch": "en-bank-4",
+    "key": "try again",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 224.87,
+    "duration": 1.71
+  },
+  {
+    "batch": "en-bank-4",
+    "key": "come on you can do it",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 226.7,
+    "duration": 2.65
+  },
+  {
+    "batch": "en-bank-4",
+    "key": "find the blue triangle",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 229.47,
+    "duration": 2.47
+  },
+  {
+    "batch": "en-correct-1",
+    "key": "beige",
+    "file": "./assets/audio/en/manuland-en.mp3",
+    "start": 232.06,
+    "duration": 1.81
+  }
+]

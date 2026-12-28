@@ -1,16 +1,20 @@
-✔ catálogo ampliable y nombres (4.092937ms)
-✔ preguntas únicas y válidas en todas las combinaciones (257.679103ms)
-✔ intentos, primer acierto, abandono, idioma y duplicados (1.130163ms)
-✔ precisión y pesos adaptativos (0.346212ms)
-✔ localStorage round trip (0.499409ms)
-✔ abecedario: 27 letras en español y bilingüe, 26 en inglés; ejercicios de mayúsculas y minúsculas (22.533152ms)
-✔ Service Worker: precache, limpieza selectiva, fallback offline (7.189344ms)
-✔ UI state transitions with simulated DOM, audio and storage (34.896318ms)
-ℹ tests 8
+✔ resolver prefiere la grabación completa, y no mezcla audios si falta una palabra (7.14259ms)
+✔ catálogo: archivos presentes y grabaciones para palabras y números (18.964066ms)
+✔ recorrido de preguntas y mundos: resolver audio en ambos idiomas (1093.26185ms)
+✔ reproducción secuencial bilingüe y cancelación (reproductor simulado) (35.081386ms)
+✔ catálogo ampliable y nombres (5.62113ms)
+✔ preguntas únicas y válidas en todas las combinaciones (834.976795ms)
+✔ intentos, primer acierto, abandono, idioma y duplicados (9.229464ms)
+✔ precisión y pesos adaptativos (3.843956ms)
+✔ localStorage round trip (2.934401ms)
+✔ abecedario: 27 letras en español y bilingüe, 26 en inglés; ejercicios de mayúsculas y minúsculas (72.490397ms)
+✔ Service Worker: precache, limpieza selectiva, fallback offline (15.574619ms)
+✔ UI state transitions with simulated DOM, audio and storage (308.124552ms)
+ℹ tests 12
 ℹ suites 0
-ℹ pass 8
+ℹ pass 12
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 519.578547
+ℹ duration_ms 1654.940889
