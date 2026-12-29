@@ -1,4 +1,4 @@
-import {voiceBank} from './voice-bank.js';
+import {voiceBank} from './voice-bank.js?v=0.3.0-preview.5';
 
 export const LANGUAGE_PAUSE_MS=900;
 let generation=0,context=null,source=null,cancelCurrent=null,pauseTimer=null;
