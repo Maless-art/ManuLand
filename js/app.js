@@ -2,7 +2,7 @@ import {categories,modes,loadContent} from './content.js?v=0.4.0-preview.1';
 import {catalog,createQuestion,simpleOption} from './engine.js';
 import {load,save,addAttempt,abandon,summarize,status} from './progress.js?v=0.4.0-preview.1';
 import {speak,stopVoice,available,hasRecording,configureMusic,unlockMusic,setMusicHidden} from './audio.js?v=0.4.0-preview.1';
-import {initialBody,rotateBody,switchBodyView,selectBody,renderBody} from './body.js?v=0.4.0-preview.1';
+import {initialBody,rotateBody,switchBodyView,selectBody,renderBody,nearestBodyPart} from './body.js?v=0.4.0-preview.1-hotfix.2';
 const app=document.querySelector('#app');
 let bodyState=initialBody(),bodySwipe=null,bodySwipeUntil=0;
 let state=load(),content,screen='home',mode='learn',category='colors',q=null,questionLang=null,round=0,feedback=null,filterLang='',filterMode='',filterCat='',installEvent=null,storageOK=true;
@@ -91,7 +91,7 @@ app.addEventListener('click',e=>{
  if(a==='sound'){state.settings.sound=!state.settings.sound;persist();stopVoice();render();if(screen==='play'&&feedback==='correct'){clearTimeout(advanceTimer);say(feedbackMessage,scheduleAdvance)}else if(state.settings.sound&&spoken)say(spoken);return}
  if(a==='mode'){mode=id;go('worlds');return}
  if(a==='world'){const world=categories.find(c=>c.id===id);if(!world||(world.learnOnly&&mode!=='learn'))return;category=id;learnPage=0;round=0;bodyState=initialBody();if(mode==='learn')go('learn');else{leave();newQuestion()}return}
- if(screen==='learn'&&category==='body'){if(a==='body-rotate'){bodyState=rotateBody(bodyState,Number(id));render();return}if(a==='body-part'){if(Date.now()<bodySwipeUntil)return;bodyState=selectBody(bodyState,id);render();return}if(a==='body-view'){bodyState=switchBodyView(bodyState,id);render();return}}
+ if(screen==='learn'&&category==='body'){if(a==='body-rotate'){bodyState=rotateBody(bodyState,Number(id));render();return}if(a==='body-part'){if(e.detail>0&&b.closest?.('[data-body-stage]'))return;if(Date.now()<bodySwipeUntil)return;bodyState=selectBody(bodyState,id);render();return}if(a==='body-view'){bodyState=switchBodyView(bodyState,id);render();return}}
  if(a==='learn-item'){const x=catalog(content,state.settings.max,state.settings.lang).find(x=>x.key===id);if(x){say(learningVoice(x));b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}return}
  if(a==='prev'||a==='next-page'){if(b.classList.contains('inactive'))return;learnPage+=a==='prev'?-1:1;stopVoice();render();return}
  if(a==='repeat'){if(q&&feedback!=='correct')say(questionVoice());return}
@@ -110,9 +110,30 @@ app.addEventListener('click',e=>{
  }
  if(a==='reset'&&confirm('¿Borrar todos los intentos y estrellas? No se puede deshacer.')){state.questions=[];state.active={};state.stars=0;persist();render()}
 });
-app.addEventListener('pointerdown',e=>{if(screen==='learn'&&category==='body'&&e.target.closest('[data-body-stage]'))bodySwipe={x:e.clientX,y:e.clientY};else bodySwipe=null});
-app.addEventListener('pointerup',e=>{if(!bodySwipe)return;const dx=e.clientX-bodySwipe.x,dy=e.clientY-bodySwipe.y;bodySwipe=null;if(screen==='learn'&&category==='body'&&Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.4){bodySwipeUntil=Date.now()+250;bodyState=rotateBody(bodyState,dx<0?1:-1);render()}});
-app.addEventListener('pointercancel',()=>{bodySwipe=null});
+// A tap uses its initial contact position; only a deliberate horizontal swipe turns the figure.
+app.addEventListener('pointerdown',e=>{
+ const stage=e.target.closest('[data-body-stage]');
+ if(screen==='learn'&&category==='body'&&stage&&e.isPrimary!==false&&e.button===0){
+  bodySwipe={x:e.clientX,y:e.clientY,id:e.pointerId,stage};
+ }else if(e.isPrimary!==false)bodySwipe=null;
+});
+app.addEventListener('pointerup',e=>{
+ if(!bodySwipe||e.pointerId!==bodySwipe.id)return;
+ const tap=bodySwipe;bodySwipe=null;
+ if(screen!=='learn'||category!=='body')return;
+ const dx=e.clientX-tap.x,dy=e.clientY-tap.y;
+ if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.4){
+  bodySwipeUntil=Date.now()+250;bodyState=rotateBody(bodyState,dx<0?1:-1);render();return;
+ }
+ if(Math.hypot(dx,dy)>24)return;
+ const points=Array.from(tap.stage.querySelectorAll('.body-pin')).map(b=>{
+  const r=b.getBoundingClientRect();
+  return {id:b.dataset.id,x:r.left+r.width/2,y:r.top+r.height/2,radius:Math.max(27,r.width/2,r.height/2)};
+ });
+ const id=nearestBodyPart(points,tap.x,tap.y);
+ if(id){unlockMusic();bodyState=selectBody(bodyState,id);render()}
+});
+app.addEventListener('pointercancel',e=>{if(bodySwipe?.id===e.pointerId)bodySwipe=null});
 app.addEventListener('change',e=>{
  const t=e.target;if(t.dataset.setting){state.settings[t.dataset.setting]=t.type==='checkbox'?t.checked:['max','options','round','musicVolume'].includes(t.dataset.setting)?Number(t.value):t.value;if(t.dataset.setting==='musicVolume'){configureMusic(state.settings.musicVolume);unlockMusic()}persist();render()}
  if(t.dataset.filter){if(t.dataset.filter==='lang')filterLang=t.value;if(t.dataset.filter==='mode')filterMode=t.value;if(t.dataset.filter==='cat')filterCat=t.value;render()}
