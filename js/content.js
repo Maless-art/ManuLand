@@ -3,6 +3,7 @@ export const categories = [
  {id:'shapes',es:'Formas',en:'Shapes',icon:'🧩',theme:'purple'},
  {id:'numbers',es:'Números',en:'Numbers',icon:'🔢',theme:'blue'},
  {id:'letters',es:'Abecedario',en:'Alphabet',icon:'🔤',theme:'orange'},
+ {id:'body',es:'Partes del cuerpo',en:'Body parts',icon:'👦',theme:'teal',learnOnly:true},
  {id:'mixed',es:'Todo mezclado',en:'Mixed',icon:'🌈',theme:'green'}
 ];
 export const modes = [
