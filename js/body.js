@@ -21,21 +21,30 @@ export const BODY_ANGLES=[
  {id:'left',es:'Lateral izquierdo',en:'Left side',x:0,y:100}
 ];
 const FRONT={
- hair:[[49,7]],head:[[49,12]],eyes:[[45,18],[53,18]],ears:[[37,21],[61,21]],eyebrows:[[44,16],[54,16]],nose:[[49,21.5]],cheeks:[[42,23],[56,23]],mouth:[[49,27]],teeth:[[49,25.4]],
+ hair:[[49,7]],head:[[49,12]],eyes:[[45,18],[53,18]],ears:[[37,21],[61,21]],eyebrows:[[44,16],[54,16]],nose:[[49,21.5]],cheeks:[[42,23],[56,23]],mouth:[[45.5,26.8]],teeth:[[50,25.4]],
  shoulders:[[37,36],[61,36]],belly:[[49,50]],arms:[[32,46],[66,46]],hands:[[25,57],[74,57]],fingers:[[22,61],[76,61]],elbows:[[28,51],[70,51]],navel:[[49,55]],legs:[[39,84],[58,84]],private:[[49,65]],knees:[[40,79],[57,79]],feet:[[39,91],[59,91]],toes:[[38,94],[61,94]]
 };
 const RIGHT={
- hair:[[38,8]],head:[[43,14]],eyes:[[52,18]],ears:[[39,21]],eyebrows:[[52,16]],nose:[[56,21.7]],cheeks:[[49,23]],mouth:[[54,26]],teeth:[[54,25]],
+ hair:[[38,8]],head:[[43,14]],eyes:[[52,18]],ears:[[39,21]],eyebrows:[[52,16]],nose:[[56,21.7]],cheeks:[[49,23]],mouth:[[53.5,28]],teeth:[[55,25]],
  shoulders:[[42,36]],belly:[[52,50]],arms:[[40,46]],hands:[[43,58]],fingers:[[44,63]],elbows:[[41,53]],navel:[[52,55]],legs:[[39,84]],knees:[[40,79]],feet:[[41,92]],toes:[[49,94]]
 };
 const LEFT={
- hair:[[54,8]],head:[[49,14]],eyes:[[41,18]],ears:[[56,21]],eyebrows:[[41,16]],nose:[[37,22]],cheeks:[[44,23]],mouth:[[39,26]],teeth:[[39,25]],
+ hair:[[54,8]],head:[[49,14]],eyes:[[41,18]],ears:[[56,21]],eyebrows:[[41,16]],nose:[[37,22]],cheeks:[[44,23]],mouth:[[39.8,28]],teeth:[[38.3,25]],
  shoulders:[[51,36]],belly:[[42,50]],arms:[[51,46]],hands:[[48,59]],fingers:[[49,63]],elbows:[[51,53]],navel:[[41,55]],legs:[[51,84]],knees:[[50,79]],feet:[[49,92]],toes:[[42,94]]
 };
 const BACK={
  hair:[[46,8]],head:[[46,15]],ears:[[33,21],[59,21]],shoulders:[[32,36],[60,36]],arms:[[26,46],[66,46]],hands:[[20,58],[71,58]],fingers:[[18,62],[73,62]],elbows:[[23,52],[69,52]],legs:[[35,85],[54,85]],knees:[[35,79],[54,79]],feet:[[34,93],[56,93]],bottom:[[37,65],[54,65]]
 };
 export const BODY_POINTS={front:FRONT,right:RIGHT,back:BACK,left:LEFT};
+// Resolve overlapping touch targets by nearest visible marker, not paint order.
+export function nearestBodyPart(points,x,y){
+ let best=null, distance=Infinity;
+ for(const p of points){
+  const d=Math.hypot(p.x-x,p.y-y);
+  if(d<distance&&d<=p.radius){best=p.id;distance=d}
+ }
+ return best;
+}
 export function initialBody(){return {angle:0,view:'body',selected:null}}
 export function rotateBody(s,delta){const angle=(s.angle+delta+4)%4,part=s.selected;return {...s,angle,selected:part&&BODY_POINTS[BODY_ANGLES[angle].id][part]?part:null}}
 export function switchBodyView(s,view){return {...s,view,selected:null,angle:view==='face'&&s.angle===2?0:s.angle}}
