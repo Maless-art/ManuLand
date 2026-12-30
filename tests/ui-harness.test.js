@@ -11,7 +11,7 @@ test('UI state transitions with simulated DOM, audio and storage',async()=>{
  await import('../js/app.js');
  const click=(action,id)=>listeners.click({target:{closest:()=>({dataset:{action,id},classList:{contains:()=>false,remove(){},add(){}}})}});
  const change=(setting,value)=>listeners.change({target:{dataset:{setting},value}});
- assert.match(root.innerHTML,/v0.4.0-preview.1/);click('parents'); assert.match(root.innerHTML,/Voz del dispositivo para audios pendientes/); listeners.change({target:{dataset:{setting:'deviceFallback'},type:'checkbox',checked:true}});click('home');click('mode','learn');click('world','numbers');assert.match(root.innerHTML,/numbers:1/);click('learn-item','numbers:1');await new Promise(r=>setTimeout(r,950));assert.deepEqual(spoken.slice(-2).map(x=>x[1]),['es-PA','en-US']);click('next-page');assert.match(root.innerHTML,/numbers:7/);click('home');
+ assert.match(root.innerHTML,/v0.4.0-preview.2/);click('parents'); assert.match(root.innerHTML,/Voz del dispositivo para audios pendientes/); listeners.change({target:{dataset:{setting:'deviceFallback'},type:'checkbox',checked:true}});click('home');click('mode','learn');click('world','numbers');assert.match(root.innerHTML,/numbers:1/);click('learn-item','numbers:1');await new Promise(r=>setTimeout(r,950));assert.deepEqual(spoken.slice(-2).map(x=>x[1]),['es-PA','en-US']);click('next-page');assert.match(root.innerHTML,/numbers:7/);click('home');
  click('mode','practice');click('world','numbers');
  const count=()=>[...root.innerHTML.matchAll(/class="answer quiz-card/g)].length;
  assert.equal(count(),4);
@@ -39,8 +39,18 @@ test('UI state transitions with simulated DOM, audio and storage',async()=>{
  
  click('language');click('mode','learn');assert.match(root.innerHTML,/Partes del cuerpo/);click('world','body');assert.match(root.innerHTML,/data-body-stage/);const before=spoken.length;
  click('body-view','face');click('body-part','nose');assert.match(root.innerHTML,/<strong>Nariz \/ Nose<\/strong>/);
+ const stage={querySelectorAll:()=>[{dataset:{id:'mouth'},getBoundingClientRect:()=>({left:80,top:100,width:36,height:36})},{dataset:{id:'teeth'},getBoundingClientRect:()=>({left:100,top:90,width:36,height:36})}]};
+ const tap=(x,y)=>{listeners.pointerdown({target:{closest:()=>stage},clientX:x,clientY:y,pointerId:1,button:0,isPrimary:true});listeners.pointerup({clientX:x+1,clientY:y+1,pointerId:1})};
+ tap(98,118);assert.match(root.innerHTML,/<strong>Boca \/ Mouth<\/strong>/);
+ tap(118,108);assert.match(root.innerHTML,/<strong>Dientes \/ Teeth<\/strong>/);
+
  click('body-view','body');click('body-part','bottom');assert.match(root.innerHTML,/Espalda \/ Back/);assert.match(root.innerHTML,/<strong>Nalguitas \/ Buttocks<\/strong>/);
  click('body-rotate','1');assert.match(root.innerHTML,/Lateral izquierdo/);assert.equal(spoken.length,before);
- click('home');click('mode','practice');assert.doesNotMatch(root.innerHTML,/data-id="body"/);
- click('home');click('mode','challenge');assert.doesNotMatch(root.innerHTML,/data-id="body"/);
+ click('home');click('mode','learn');click('world','animals');assert.match(root.innerHTML,/Vaca \/ Cow/);assert.match(root.innerHTML,/Toro \/ Bull/);
+ const starCount=JSON.parse(stored.get('manuland.v1')).stars;const audioCount=spoken.length;
+ click('animal-item','cow');assert.match(root.innerHTML,/animal-selected[^>]*data-action="animal-item" data-id="cow"/);
+ for(let i=0;i<6;i++)click('next-page');assert.match(root.innerHTML,/7 \/ 7/);assert.match(root.innerHTML,/Estegosaurio/);
+ assert.equal(spoken.length,audioCount);assert.equal(JSON.parse(stored.get('manuland.v1')).stars,starCount);
+ click('home');click('mode','practice');assert.doesNotMatch(root.innerHTML,/data-id="body"/);assert.doesNotMatch(root.innerHTML,/data-id="animals"/);
+ click('home');click('mode','challenge');assert.doesNotMatch(root.innerHTML,/data-id="body"/);assert.doesNotMatch(root.innerHTML,/data-id="animals"/);
 });
