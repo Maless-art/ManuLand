@@ -171,3 +171,20 @@
 .fruit-card.animal-selected{border-color:#e7bb27;box-shadow:0 4px 0 #bd971b,0 0 0 3px #fff0a3;background:#fffdf1}
 .worlds-grid .tile[data-id="fruits"]:last-child{grid-column:1/-1;flex-direction:row;min-height:112px}
 @media(orientation:landscape) and (max-height:600px){.worlds-grid .tile[data-id="fruits"]:last-child{min-height:90px}.tile[data-id="fruits"] .tile-art{width:64px;height:64px}}
+
+/* Transportes: verde vivo, distinto de turquesa y amarillo. */
+.tile.transport-theme{background:linear-gradient(145deg,#7cdd92,#31a85b);box-shadow:0 7px 0 #217c44,0 10px 18px #217c4440}
+.tile[data-id="transport"] .tile-art{width:clamp(65px,11vw,115px);height:clamp(65px,11vw,115px);display:grid;place-items:center}
+.tile[data-id="transport"] .transport-art{height:100%;width:auto;max-width:100%;aspect-ratio:var(--animal-ratio);filter:drop-shadow(0 4px 3px #18553640)}
+.transport-card .animal-name{overflow-wrap:anywhere}
+@media(orientation:landscape) and (min-width:900px){
+ .worlds-grid:has(.tile[data-id="transport"]){grid-template-columns:repeat(4,minmax(0,1fr));max-width:1080px}
+ .worlds-grid:has(.tile[data-id="transport"]) .tile{min-height:clamp(110px,22vh,192px);padding:10px 6px;gap:8px}
+ .worlds-grid:has(.tile[data-id="transport"]) .tile strong{font-size:clamp(15px,2.2vw,25px)}
+}
+@media(orientation:landscape) and (max-height:600px){
+ .worlds-grid:has(.tile[data-id="transport"]){grid-template-columns:repeat(4,minmax(0,1fr));max-width:1080px}
+ .worlds-grid:has(.tile[data-id="transport"]) .tile{min-height:100px;padding:7px 5px;gap:4px}
+ .worlds-grid:has(.tile[data-id="transport"]) .tile strong{font-size:clamp(12px,2.1vw,18px)}
+ .tile[data-id="transport"] .tile-art{width:64px;height:64px}
+}
