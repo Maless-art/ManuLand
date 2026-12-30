@@ -11,7 +11,7 @@ test('UI state transitions with simulated DOM, audio and storage',async()=>{
  await import('../js/app.js');
  const click=(action,id)=>listeners.click({target:{closest:()=>({dataset:{action,id},classList:{contains:()=>false,remove(){},add(){}}})}});
  const change=(setting,value)=>listeners.change({target:{dataset:{setting},value}});
- assert.match(root.innerHTML,/v0.4.0-preview.4/);click('parents'); assert.match(root.innerHTML,/Voz del dispositivo para audios pendientes/); listeners.change({target:{dataset:{setting:'deviceFallback'},type:'checkbox',checked:true}});click('home');click('mode','learn');click('world','numbers');assert.match(root.innerHTML,/numbers:1/);click('learn-item','numbers:1');await new Promise(r=>setTimeout(r,950));assert.deepEqual(spoken.slice(-2).map(x=>x[1]),['es-PA','en-US']);click('next-page');assert.match(root.innerHTML,/numbers:7/);click('home');
+ assert.match(root.innerHTML,/v0.4.0-preview.5/);click('parents'); assert.match(root.innerHTML,/Voz del dispositivo para audios pendientes/); listeners.change({target:{dataset:{setting:'deviceFallback'},type:'checkbox',checked:true}});click('home');click('mode','learn');click('world','numbers');assert.match(root.innerHTML,/numbers:1/);click('learn-item','numbers:1');await new Promise(r=>setTimeout(r,950));assert.deepEqual(spoken.slice(-2).map(x=>x[1]),['es-PA','en-US']);click('next-page');assert.match(root.innerHTML,/numbers:7/);click('home');
  click('mode','practice');click('world','numbers');
  const count=()=>[...root.innerHTML.matchAll(/class="answer quiz-card/g)].length;
  assert.equal(count(),4);
@@ -60,6 +60,10 @@ test('UI state transitions with simulated DOM, audio and storage',async()=>{
  click('transport-item','car');assert.match(root.innerHTML,/animal-selected[^>]*data-action="transport-item" data-id="car"/);
  click('next-page');assert.match(root.innerHTML,/Tren \/ Train/);click('next-page');click('next-page');assert.match(root.innerHTML,/4 \/ 4/);assert.match(root.innerHTML,/Auto de policía \/ Police car/);
  assert.equal(spoken.length,audioCount);assert.equal(JSON.parse(stored.get('manuland.v1')).stars,starCount);
- click('home');click('mode','practice');assert.doesNotMatch(root.innerHTML,/data-id="transport"/);assert.doesNotMatch(root.innerHTML,/data-id="fruits"/);assert.doesNotMatch(root.innerHTML,/data-id="body"/);assert.doesNotMatch(root.innerHTML,/data-id="animals"/);
- click('home');click('mode','challenge');assert.doesNotMatch(root.innerHTML,/data-id="transport"/);assert.doesNotMatch(root.innerHTML,/data-id="body"/);assert.doesNotMatch(root.innerHTML,/data-id="fruits"/);assert.doesNotMatch(root.innerHTML,/data-id="animals"/);
+ click('home');click('mode','learn');assert.match(root.innerHTML,/Instrumentos \/ Instruments/);assert.match(root.innerHTML,/Deportes \/ Sports/);click('world','instruments');assert.match(root.innerHTML,/Guitarra \/ Guitar/);
+ click('gallery-item','guitar');assert.match(root.innerHTML,/animal-selected[^>]*data-action="gallery-item" data-id="guitar"/);click('next-page');click('next-page');assert.match(root.innerHTML,/3 \/ 3/);assert.match(root.innerHTML,/Triángulo \/ Triangle/);
+ click('home');click('mode','learn');click('world','sports');assert.match(root.innerHTML,/Fútbol \/ Soccer/);click('gallery-item','soccer');assert.match(root.innerHTML,/animal-selected[^>]*data-action="gallery-item" data-id="soccer"/);click('next-page');click('next-page');assert.match(root.innerHTML,/Tiro con arco \/ Archery/);
+ assert.equal(spoken.length,audioCount);assert.equal(JSON.parse(stored.get('manuland.v1')).stars,starCount);
+ click('home');click('mode','practice');assert.doesNotMatch(root.innerHTML,/data-id="instruments"/);assert.doesNotMatch(root.innerHTML,/data-id="sports"/);assert.doesNotMatch(root.innerHTML,/data-id="transport"/);assert.doesNotMatch(root.innerHTML,/data-id="fruits"/);assert.doesNotMatch(root.innerHTML,/data-id="body"/);assert.doesNotMatch(root.innerHTML,/data-id="animals"/);
+ click('home');click('mode','challenge');assert.doesNotMatch(root.innerHTML,/data-id="instruments"/);assert.doesNotMatch(root.innerHTML,/data-id="sports"/);assert.doesNotMatch(root.innerHTML,/data-id="transport"/);assert.doesNotMatch(root.innerHTML,/data-id="body"/);assert.doesNotMatch(root.innerHTML,/data-id="fruits"/);assert.doesNotMatch(root.innerHTML,/data-id="animals"/);
 });
