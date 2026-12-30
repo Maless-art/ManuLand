@@ -143,3 +143,20 @@
  transform:translate(-50%,-50%);
 }
 .body-stage .body-pin span{pointer-events:none}
+
+/* Mundo animal: tarjetas grandes, sin controles ni textos superpuestos. */
+.tile.animal-theme{background:linear-gradient(145deg,#f6c36b,#df9941);box-shadow:0 7px 0 #b57431,0 10px 18px #946c3666}
+.worlds-grid .tile[data-id="body"]{grid-column:auto;flex-direction:column;min-height:160px}
+.tile[data-id="animals"] .tile-art{width:clamp(65px,11vw,115px);height:clamp(65px,11vw,115px);display:grid;place-items:center}
+.tile[data-id="animals"] .animal-art{height:100%;width:auto;max-width:100%;aspect-ratio:var(--animal-ratio);filter:drop-shadow(0 4px 3px #844f2a4d)}
+.animal-world{gap:10px}
+.animal-grid{width:min(100%,1000px)}
+.animal-card{padding:6px 8px;gap:3px;min-height:0}
+.animal-art{display:block;background-size:400% 200%;background-position:var(--sx) var(--sy);background-repeat:no-repeat;aspect-ratio:var(--animal-ratio);width:min(100%,clamp(92px,19vh,180px));height:auto;max-width:100%;flex:none}
+.animal-name{line-height:1.15;min-height:2.3em;display:grid;place-items:center;text-align:center;font-size:clamp(13px,2.5vw,19px)}
+.animal-card.animal-selected{border-color:#52c6a3;box-shadow:0 4px 0 #198d77,0 0 0 3px #a6efce;background:#f3fff9}
+.animal-card.animal-selected .animal-art{animation:animal-pop .25s ease-out}
+@keyframes animal-pop{50%{transform:scale(.93)}100%{transform:scale(1)}}
+@media(max-width:580px) and (orientation:portrait){.worlds-grid .tile[data-id="body"]{min-height:140px}.animal-art{width:min(100%,clamp(94px,16vh,146px))}.animal-name{font-size:clamp(12px,3.5vw,15px)}}
+@media(orientation:landscape) and (max-height:600px){.worlds-grid:has(.tile[data-id="animals"]){grid-template-columns:repeat(3,minmax(0,1fr))}.worlds-grid .tile[data-id="body"]{min-height:105px}.animal-grid{grid-template-columns:repeat(6,minmax(0,1fr))}.animal-art{width:min(100%,clamp(65px,24vh,120px))}.animal-name{font-size:clamp(11px,2.1vw,15px)}}
+@media(prefers-reduced-motion:reduce){.animal-card.animal-selected .animal-art{animation:none}}
