@@ -6,6 +6,7 @@ export const categories = [
  {id:'body',es:'Partes del cuerpo',en:'Body parts',icon:'👦',theme:'teal',learnOnly:true},
  {id:'animals',es:'Animales',en:'Animals',icon:'🦁',theme:'animal-theme',learnOnly:true},
  {id:'fruits',es:'Frutas',en:'Fruits',icon:'🍎',theme:'fruit-theme',learnOnly:true},
+ {id:'transport',es:'Transportes',en:'Transportation',icon:'🚂',theme:'transport-theme',learnOnly:true},
  {id:'mixed',es:'Todo mezclado',en:'Mixed',icon:'🌈',theme:'green'}
 ];
 export const modes = [
