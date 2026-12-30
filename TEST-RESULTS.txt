@@ -1,38 +1,35 @@
 npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
 
-> manuland@0.4.0-preview.2 test
+> manuland@0.4.0-preview.3 test
 > node --test tests/*.test.js
 
-✔ animal atlas: 40 unique animals in 5 complete sheets; learn only (3.241121ms)
-✔ animal cards: localized labels, image mapping, selected state and page bounds (0.884632ms)
-✔ exact phrase only, with normalization; never cuts or concatenates (1.220227ms)
-✔ all 86 unique color, shape and number files and correct language paths (1.192125ms)
-✔ 53 alphabet recordings, all correct names and languages (2.169707ms)
-✔ full file playback in ES/EN, measured gap, cancellation and optional fallback (5511.942055ms)
-✔ body world: 22 concepts, valid coordinates, four orientations, learn only (1.220458ms)
-✔ body world: selection, zoom, language, auto-turn and wrap (6.401942ms)
-✔ nearest touch targets distinguish mouth and teeth even if areas overlap (0.482116ms)
-✔ catálogo ampliable y nombres (1.739249ms)
-✔ preguntas únicas y válidas en todas las combinaciones (173.927027ms)
-✔ intentos, primer acierto, abandono, idioma y duplicados (0.785513ms)
-✔ precisión y pesos adaptativos (0.350327ms)
-✔ localStorage round trip (0.331179ms)
-✔ abecedario: 27 letras en español y bilingüe, 26 en inglés; ejercicios de mayúsculas y minúsculas (13.911171ms)
-✔ music loop begins only after gesture, ducks across both voices, and stops or resumes without duplicates (999.370419ms)
-✔ Service Worker: precache, limpieza selectiva, fallback offline (7.633165ms)
-✔ UI state transitions with simulated DOM, audio and storage (6017.170601ms)
-ℹ tests 18
+✔ animal atlas: 40 unique animals in 5 complete sheets; learn only (2.815712ms)
+✔ animal cards: localized labels, image mapping, selected state and page bounds (1.347901ms)
+✔ exact phrase only, with normalization; never cuts or concatenates (1.449073ms)
+✔ all 86 unique color, shape and number files and correct language paths (3.105368ms)
+✔ 53 alphabet recordings, all correct names and languages (2.058432ms)
+✔ full file playback in ES/EN, measured gap, cancellation and optional fallback (5510.902396ms)
+✔ body world: 22 concepts, valid coordinates, four orientations, learn only (1.916998ms)
+✔ body world: selection, zoom, language, auto-turn and wrap (6.193241ms)
+✔ nearest touch targets distinguish mouth and teeth even if areas overlap (0.418871ms)
+✔ catálogo ampliable y nombres (2.909143ms)
+✔ preguntas únicas y válidas en todas las combinaciones (176.544007ms)
+✔ intentos, primer acierto, abandono, idioma y duplicados (0.755698ms)
+✔ precisión y pesos adaptativos (0.383979ms)
+✔ localStorage round trip (0.306601ms)
+✔ abecedario: 27 letras en español y bilingüe, 26 en inglés; ejercicios de mayúsculas y minúsculas (13.603294ms)
+✔ 20 distinct fruits, 3 filled atlases, 4 pages, learn only (3.760035ms)
+✔ fruit learning cards: localized names, selection, correct atlas coordinates (1.573741ms)
+✔ music loop begins only after gesture, ducks across both voices, and stops or resumes without duplicates (999.453332ms)
+✔ Service Worker: precache, limpieza selectiva, fallback offline (9.421364ms)
+✔ UI state transitions with simulated DOM, audio and storage (6018.117058ms)
+ℹ tests 20
 ℹ suites 0
-ℹ pass 18
+ℹ pass 20
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 6230.693957
-npm notice
-npm notice New major version of npm available! 11.21.3 -> 12.2.3
-npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
-npm notice To update run: npm install -g npm@12.2.3
-npm notice
+ℹ duration_ms 6264.242887
 
-Verificación adicional: 40 animales, 5 atlas de 1774×887 RGBA, siete páginas; 173 recursos en caché. Los 139 audios previos y la música conservan sus bytes. Pruebas de DOM simulado, sin comprobación física en tablet ni navegador visual en este entorno.
+Verificación adicional: 20 frutas enteras y vistas interiores; 3 atlas RGBA, 4 páginas, 178 recursos en caché. Audio y atlas de animales idénticos. Pruebas DOM simuladas; pendiente comprobación visual en dispositivo y Vercel.

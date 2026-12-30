@@ -1,4 +1,4 @@
-# ManuLand v0.4.0-preview.2
+# ManuLand v0.4.0-preview.3
 
 Prototipo educativo bilingüe creado para Manuelito. Aplicación web estática, sin backend, cuentas, publicidad ni dependencias de producción. Esta versión previa integra nombres de colores, formas, números 1–20 y letras con voces Beatriz y Belle B de ElevenLabs.
 
@@ -45,6 +45,13 @@ Instalar en iPhone/iPad: Safari → Compartir → Añadir a pantalla de inicio. 
 - Al tocar una tarjeta se resalta. No se añaden audios ni se usa síntesis del dispositivo para estos animales por ahora. No cambia el progreso ni la puntuación. Practicar y Desafío se incorporarán más adelante.
 - Catálogo estable y render independiente en `js/animals.js`; imágenes en `assets/art/animals/`.
 - Para ampliar, mantener IDs y posiciones de atlas, agregar una nueva hoja y actualizar el precaché.
+
+## Mundo Frutas (Aprender)
+- 20 frutas, seis tarjetas por página (última página: dos), tres atlas de ilustraciones 3D. Cada tarjeta presenta una fruta entera y una vista de su interior.
+- Nombres en español, inglés y bilingüe. Melocotón y durazno se enseñan como sinónimos de peach.
+- Se resaltan las tarjetas al tocarlas; sin audio nuevo, síntesis de voz ni puntuación hasta una futura etapa.
+- Mundo Animales conserva su botón rojo; Frutas usa amarillo. El progreso previo se conserva.
+- Para ampliar, usar IDs estables y añadir referencias de atlas a `js/fruits.js` y al script de caché.
 
 ## Seguimiento
 
