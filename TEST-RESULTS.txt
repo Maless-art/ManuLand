@@ -1,40 +1,37 @@
 npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
 
-> manuland@0.4.0-preview.4 test
+> manuland@0.4.0-preview.5 test
 > node --test tests/*.test.js
 
-✔ animal atlas: 40 unique animals in 5 complete sheets; learn only (3.034882ms)
-✔ animal cards: localized labels, image mapping, selected state and page bounds (0.793255ms)
-✔ exact phrase only, with normalization; never cuts or concatenates (1.275682ms)
-✔ all 86 unique color, shape and number files and correct language paths (1.993093ms)
-✔ 53 alphabet recordings, all correct names and languages (1.698709ms)
-✔ full file playback in ES/EN, measured gap, cancellation and optional fallback (5511.569131ms)
-✔ body world: 22 concepts, valid coordinates, four orientations, learn only (0.941499ms)
-✔ body world: selection, zoom, language, auto-turn and wrap (6.117636ms)
-✔ nearest touch targets distinguish mouth and teeth even if areas overlap (0.287873ms)
-✔ catálogo ampliable y nombres (2.537052ms)
-✔ preguntas únicas y válidas en todas las combinaciones (178.009474ms)
-✔ intentos, primer acierto, abandono, idioma y duplicados (0.876971ms)
-✔ precisión y pesos adaptativos (0.345471ms)
-✔ localStorage round trip (0.290518ms)
-✔ abecedario: 27 letras en español y bilingüe, 26 en inglés; ejercicios de mayúsculas y minúsculas (13.404113ms)
-✔ 20 distinct fruits, 3 filled atlases, 4 pages, learn only (2.641349ms)
-✔ fruit learning cards: localized names, selection, correct atlas coordinates (1.239858ms)
-✔ music loop begins only after gesture, ducks across both voices, and stops or resumes without duplicates (1000.004981ms)
-✔ Service Worker: precache, limpieza selectiva, fallback offline (11.504782ms)
-✔ 24 vehicles, distinct sprites, four pages and learn only (3.45806ms)
-✔ localized transport learning cards and correct coordinates (1.082461ms)
-✔ UI state transitions with simulated DOM, audio and storage (5998.289394ms)
-ℹ tests 22
+✔ animal atlas: 40 unique animals in 5 complete sheets; learn only (2.564392ms)
+✔ animal cards: localized labels, image mapping, selected state and page bounds (1.305416ms)
+✔ exact phrase only, with normalization; never cuts or concatenates (1.57372ms)
+✔ all 86 unique color, shape and number files and correct language paths (2.853478ms)
+✔ 53 alphabet recordings, all correct names and languages (2.38974ms)
+✔ full file playback in ES/EN, measured gap, cancellation and optional fallback (5521.49248ms)
+✔ body world: 22 concepts, valid coordinates, four orientations, learn only (2.587477ms)
+✔ body world: selection, zoom, language, auto-turn and wrap (8.373401ms)
+✔ nearest touch targets distinguish mouth and teeth even if areas overlap (0.49097ms)
+✔ catálogo ampliable y nombres (8.382285ms)
+✔ preguntas únicas y válidas en todas las combinaciones (247.845298ms)
+✔ intentos, primer acierto, abandono, idioma y duplicados (0.975569ms)
+✔ precisión y pesos adaptativos (0.379892ms)
+✔ localStorage round trip (0.403087ms)
+✔ abecedario: 27 letras en español y bilingüe, 26 en inglés; ejercicios de mayúsculas y minúsculas (18.286636ms)
+✔ 20 distinct fruits, 3 filled atlases, 4 pages, learn only (4.839117ms)
+✔ fruit learning cards: localized names, selection, correct atlas coordinates (1.735894ms)
+✔ two new learning-only worlds: 18 unique concepts each, three six-card pages (3.751049ms)
+✔ gallery bilingual labels, selection, navigation and positioning (1.678338ms)
+✔ music loop begins only after gesture, ducks across both voices, and stops or resumes without duplicates (1000.674625ms)
+✔ Service Worker: precache, limpieza selectiva, fallback offline (8.37301ms)
+✔ 24 vehicles, distinct sprites, four pages and learn only (2.82886ms)
+✔ localized transport learning cards and correct coordinates (1.489113ms)
+✔ UI state transitions with simulated DOM, audio and storage (6016.375409ms)
+ℹ tests 24
 ℹ suites 0
-ℹ pass 22
+ℹ pass 24
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 6396.619698
-npm notice
-npm notice New major version of npm available! 11.21.3 -> 12.2.3
-npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
-npm notice To update run: npm install -g npm@12.2.3
-npm notice
+ℹ duration_ms 6395.977674

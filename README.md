@@ -1,4 +1,4 @@
-# ManuLand v0.4.0-preview.4
+# ManuLand v0.4.0-preview.5
 
 Prototipo educativo bilingüe creado para Manuelito. Aplicación web estática, sin backend, cuentas, publicidad ni dependencias de producción. Esta versión previa integra nombres de colores, formas, números 1–20 y letras con voces Beatriz y Belle B de ElevenLabs.
 
@@ -130,3 +130,10 @@ Estas etapas todavía no están implementadas.
 - Comienza con la primera interacción del usuario por las restricciones de reproducción automática; se detiene al ocultar la página. No usa ElevenLabs durante el juego.
 - El MP3 se almacena con los otros activos offline. Las 139 voces anteriores no se modificaron.
 - Verificar escucha y mezcla en el dispositivo real. Las instrucciones y felicitaciones grabadas siguen pendientes.
+
+### v0.4.0-preview.5: instrumentos musicales y deportes
+- 18 instrumentos y 18 deportes, tres páginas de seis tarjetas por mundo.
+- Ilustraciones 3D originales organizadas en seis atlas de 3 × 2, con módulo de galería común y nombres ES/EN.
+- Disponibles en Aprender; tocarlas selecciona la tarjeta sin reproducir grabaciones nuevas. Practicar y Desafío quedan para una etapa posterior.
+- Botones índigo y terracota; diez mundos, distribución adaptable. Conserva audios, estrellas y progreso anteriores.
+- Actualización incremental: extraer sobre v0.4.0-preview.4, conservando todos los archivos que no aparecen en el ZIP.
