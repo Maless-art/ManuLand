@@ -1,4 +1,4 @@
-# ManuLand v0.4.0-preview.1
+# ManuLand v0.4.0-preview.2
 
 Prototipo educativo bilingüe creado para Manuelito. Aplicación web estática, sin backend, cuentas, publicidad ni dependencias de producción. Esta versión previa integra nombres de colores, formas, números 1–20 y letras con voces Beatriz y Belle B de ElevenLabs.
 
@@ -38,6 +38,13 @@ Instalar en iPhone/iPad: Safari → Compartir → Añadir a pantalla de inicio. 
 - Sin nuevos audios, sin síntesis automática ni puntuación en este mundo. Las 139 grabaciones y la música previa se conservan.
 - Ilustración basada en las fotografías facilitadas para uso familiar. Revisar antes de distribuir públicamente la aplicación.
 - Archivo de contenido y coordenadas: `js/body.js`; arte: `assets/art/body/manu-turnaround.png`.
+
+## Mundo Animal (Aprender)
+- 40 animales con nombres en español, inglés y bilingüe, seis por página (última página: cuatro).
+- Cinco atlas de ocho ilustraciones originales tipo caricatura 3D; perro golden retriever neutro. 
+- Al tocar una tarjeta se resalta. No se añaden audios ni se usa síntesis del dispositivo para estos animales por ahora. No cambia el progreso ni la puntuación. Practicar y Desafío se incorporarán más adelante.
+- Catálogo estable y render independiente en `js/animals.js`; imágenes en `assets/art/animals/`.
+- Para ampliar, mantener IDs y posiciones de atlas, agregar una nueva hoja y actualizar el precaché.
 
 ## Seguimiento
 
