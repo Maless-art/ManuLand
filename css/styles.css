@@ -188,3 +188,22 @@
  .worlds-grid:has(.tile[data-id="transport"]) .tile strong{font-size:clamp(12px,2.1vw,18px)}
  .tile[data-id="transport"] .tile-art{width:64px;height:64px}
 }
+
+/* Nuevos mundos: índigo y terracota, con iconos del mismo atlas. */
+.tile.instrument-theme{background:linear-gradient(145deg,#6574bf,#394488);box-shadow:0 7px 0 #26316b,0 10px 18px #26316b40}
+.tile.sport-theme{background:linear-gradient(145deg,#cb9975,#a76b45);box-shadow:0 7px 0 #75442d,0 10px 18px #75442d40}
+.gallery-art{background-size:300% 200%}
+.tile.instrument-theme .tile-art,.tile.sport-theme .tile-art{width:clamp(65px,11vw,115px);height:clamp(65px,11vw,115px);display:grid;place-items:center}
+.tile .gallery-art{height:100%;width:auto;max-width:100%;aspect-ratio:var(--animal-ratio);filter:drop-shadow(0 4px 3px #26316b40)}
+.gallery-card .animal-name{overflow-wrap:anywhere}
+@media(orientation:landscape) and (min-width:900px){
+ .worlds-grid:has(.tile[data-id="sports"]){grid-template-columns:repeat(5,minmax(0,1fr));max-width:1160px}
+ .worlds-grid:has(.tile[data-id="sports"]) .tile strong{font-size:clamp(14px,2vw,23px)}
+}
+@media(orientation:landscape) and (max-height:600px){
+ .worlds-grid:has(.tile[data-id="sports"]){grid-template-columns:repeat(5,minmax(0,1fr))}
+ .worlds-grid:has(.tile[data-id="sports"]) .tile strong{font-size:clamp(11px,1.8vw,17px)}
+ .tile.instrument-theme .tile-art,.tile.sport-theme .tile-art{width:64px;height:64px}
+}
+/* The first instrument sheet has a near-white backdrop; integrate it with the white learning cards. */
+.instruments-world .gallery-art{mix-blend-mode:multiply}
