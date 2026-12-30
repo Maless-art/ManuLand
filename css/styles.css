@@ -145,11 +145,7 @@
 .body-stage .body-pin span{pointer-events:none}
 
 /* Mundo animal: tarjetas grandes, sin controles ni textos superpuestos. */
-.tile.animal-theme {
-    background: linear-gradient(145deg, #FF7777, #E53935);
-    box-shadow: 0 7px 0 #B71C1C,
-                0 10px 18px #B71C1C40;
-}
+.tile.animal-theme{background:linear-gradient(145deg,#FF7777,#E53935);box-shadow:0 7px 0 #B71C1C,0 10px 18px #B71C1C40}
 .worlds-grid .tile[data-id="body"]{grid-column:auto;flex-direction:column;min-height:160px}
 .tile[data-id="animals"] .tile-art{width:clamp(65px,11vw,115px);height:clamp(65px,11vw,115px);display:grid;place-items:center}
 .tile[data-id="animals"] .animal-art{height:100%;width:auto;max-width:100%;aspect-ratio:var(--animal-ratio);filter:drop-shadow(0 4px 3px #844f2a4d)}
@@ -164,3 +160,14 @@
 @media(max-width:580px) and (orientation:portrait){.worlds-grid .tile[data-id="body"]{min-height:140px}.animal-art{width:min(100%,clamp(94px,16vh,146px))}.animal-name{font-size:clamp(12px,3.5vw,15px)}}
 @media(orientation:landscape) and (max-height:600px){.worlds-grid:has(.tile[data-id="animals"]){grid-template-columns:repeat(3,minmax(0,1fr))}.worlds-grid .tile[data-id="body"]{min-height:105px}.animal-grid{grid-template-columns:repeat(6,minmax(0,1fr))}.animal-art{width:min(100%,clamp(65px,24vh,120px))}.animal-name{font-size:clamp(11px,2.1vw,15px)}}
 @media(prefers-reduced-motion:reduce){.animal-card.animal-selected .animal-art{animation:none}}
+
+/* Frutas: amarillo claro, distinguible del naranja del abecedario. */
+.tile.fruit-theme{background:linear-gradient(145deg,#fff38a,#f2cb27);box-shadow:0 7px 0 #be9419,0 10px 18px #bf972940;color:#4d3b09}
+.tile.fruit-theme strong{color:#4d3b09;text-shadow:0 1px 0 #fff3a2}
+.tile[data-id="fruits"] .tile-art{width:clamp(65px,11vw,115px);height:clamp(65px,11vw,115px);display:grid;place-items:center}
+.tile[data-id="fruits"] .fruit-art{height:100%;width:auto;max-width:100%;aspect-ratio:var(--animal-ratio);filter:drop-shadow(0 4px 3px #846f2740)}
+.fruit-art{background-size:var(--fruit-cols) var(--fruit-rows)}
+.fruit-card .animal-name{overflow-wrap:anywhere}
+.fruit-card.animal-selected{border-color:#e7bb27;box-shadow:0 4px 0 #bd971b,0 0 0 3px #fff0a3;background:#fffdf1}
+.worlds-grid .tile[data-id="fruits"]:last-child{grid-column:1/-1;flex-direction:row;min-height:112px}
+@media(orientation:landscape) and (max-height:600px){.worlds-grid .tile[data-id="fruits"]:last-child{min-height:90px}.tile[data-id="fruits"] .tile-art{width:64px;height:64px}}
