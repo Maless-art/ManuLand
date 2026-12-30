@@ -1,32 +1,30 @@
 npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
 
-> manuland@0.3.0-preview.3 test
+> manuland@0.4.0-preview.1 test
 > node --test tests/*.test.js
 
-✔ exact phrase only, with normalization; never cuts or concatenates (1.729341ms)
-✔ all 86 unique color, shape and number files and correct language paths (2.166549ms)
-✔ full file playback in ES/EN, measured gap, cancellation and optional fallback (4594.040178ms)
-✔ catálogo ampliable y nombres (2.859721ms)
-✔ preguntas únicas y válidas en todas las combinaciones (152.677783ms)
-✔ intentos, primer acierto, abandono, idioma y duplicados (0.815497ms)
-✔ precisión y pesos adaptativos (0.373452ms)
-✔ localStorage round trip (0.258909ms)
-✔ abecedario: 27 letras en español y bilingüe, 26 en inglés; ejercicios de mayúsculas y minúsculas (13.982442ms)
-✔ Service Worker: precache, limpieza selectiva, fallback offline (6.600669ms)
-✔ UI state transitions with simulated DOM, audio and storage (2887.030718ms)
-ℹ tests 11
+✔ exact phrase only, with normalization; never cuts or concatenates (1.665188ms)
+✔ all 86 unique color, shape and number files and correct language paths (2.285842ms)
+✔ 53 alphabet recordings, all correct names and languages (1.740682ms)
+✔ full file playback in ES/EN, measured gap, cancellation and optional fallback (5544.087064ms)
+✔ body world: 22 concepts, valid coordinates, four orientations, learn only (1.674812ms)
+✔ body world: selection, zoom, language, auto-turn and wrap (7.096819ms)
+✔ catálogo ampliable y nombres (3.536407ms)
+✔ preguntas únicas y válidas en todas las combinaciones (243.554864ms)
+✔ intentos, primer acierto, abandono, idioma y duplicados (1.401541ms)
+✔ precisión y pesos adaptativos (0.465491ms)
+✔ localStorage round trip (0.342716ms)
+✔ abecedario: 27 letras en español y bilingüe, 26 en inglés; ejercicios de mayúsculas y minúsculas (14.597106ms)
+✔ music loop begins only after gesture, ducks across both voices, and stops or resumes without duplicates (998.772221ms)
+✔ Service Worker: precache, limpieza selectiva, fallback offline (9.67394ms)
+✔ UI state transitions with simulated DOM, audio and storage (5989.800637ms)
+ℹ tests 15
 ℹ suites 0
-ℹ pass 11
+ℹ pass 15
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 4755.613872
-npm notice
-npm notice New major version of npm available! 11.21.3 -> 12.2.3
-npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
-npm notice To update run: npm install -g npm@12.2.3
-npm notice
+ℹ duration_ms 6316.69456
 
-PASS: 86 unique complete MP3 files decoded and served matching bytes over local HTTP. 46 previous color/shape files unchanged. Core engine, progress, audio and CSS unchanged.
-NOT RUN: actual browser/physical device E2E and auditory pronunciation checks.
+Verificación adicional: 22 conceptos, cuatro perspectivas y acercamientos de cara, manos y pies; 166 recursos de precaché. Audios anteriores idénticos (139 voces + música). Pruebas de DOM simulado; no prueba visual en navegador ni tableta física en este entorno.

@@ -1,6 +1,6 @@
-# ManuLand v0.3.0-preview.3
+# ManuLand v0.4.0-preview.1
 
-Prototipo educativo bilingüe creado para Manuelito. Aplicación web estática, sin backend, cuentas, publicidad ni dependencias de producción. Esta versión previa integra nombres de colores, formas y números 1–20 con voces Beatriz y Belle B de ElevenLabs.
+Prototipo educativo bilingüe creado para Manuelito. Aplicación web estática, sin backend, cuentas, publicidad ni dependencias de producción. Esta versión previa integra nombres de colores, formas, números 1–20 y letras con voces Beatriz y Belle B de ElevenLabs.
 
 ## Publicar en GitHub y Vercel
 
@@ -24,12 +24,20 @@ Instalar en iPhone/iPad: Safari → Compartir → Añadir a pantalla de inicio. 
 - 13 colores, 10 figuras, abecedario y números 1–20 por defecto. El panel parental permite 1–10, 20, 30, 40, 50 y 100.
 - Aprender: tocar tarjetas y escuchar palabras; páginas de seis elementos.
 - Practicar: identificar un color, figura o numeral; respuestas aleatorias sin pistas textuales sobre los botones.
-- Abecedario: 27 letras en español/bilingüe y 26 en inglés. Aprender presenta mayúsculas y minúsculas juntas; Practicar pide identificar la mayúscula; Desafío pide identificar la minúscula. En bilingüe, Ñ se pronuncia en español y se explica en inglés que pertenece al abecedario español. La Ñ no aparece como pregunta ni distractor en modalidad solo inglés.
+- Abecedario: 27 letras en español/bilingüe y 26 en inglés. Aprender presenta mayúsculas y minúsculas juntas; Practicar pide identificar la mayúscula; Desafío pide identificar la minúscula. En bilingüe, Ñ se pronuncia solo en español. La Ñ no aparece como pregunta ni distractor en modalidad solo inglés.
 - Desafío: seleccionar una combinación de color + figura, o el grupo de figuras con la cantidad solicitada. El mundo mixto alterna los tipos de preguntas.
 - Idioma: botón 🌎 ES + EN / ES / EN (cambia entre los tres). El modo bilingüe dice primero español y después inglés mediante grabaciones naturales donde están disponibles (síntesis del dispositivo opcional y desactivada por defecto). El idioma se fija durante una pregunta para preservar la interpretación estadística. Se cambia desde el menú o panel parental.
 - Altavoz junto a la pregunta: repetir; altavoz de cabecera: activar/desactivar voz.
-- Errores sin pérdida de estrellas ni tiempo límite. Se puede elegir de nuevo. Un acierto concede una estrella, terminar una ronda añade cinco estrellas. Continuar manualmente o esperar el siguiente ejercicio.
-- El panel parental se abre con ⚙ y una comprobación simple (7 + 8 = 15). No es autenticación ni seguridad real. Ajusta idioma, rango numérico, opciones (2–6), longitud de ronda (5/10/15), voz y adaptación.
+- Errores sin pérdida de estrellas ni tiempo límite. Se puede elegir de nuevo. Un acierto concede una estrella, terminar una ronda añade cinco estrellas. Continuar manualmente o esperar el siguiente ejercicio; ritmo de 1, 3 (predeterminado), 5 segundos o manual, después de la felicitación.
+- El panel parental se abre con ⚙ y una comprobación simple (7 + 8 = 15). No es autenticación ni seguridad real. Ajusta idioma, rango numérico, opciones (2–6), longitud de ronda (5/10/15), voz, adaptación y ritmo de avance.
+
+## Mundo: Partes del cuerpo (previsualización)
+- Disponible exclusivamente en Aprender. 22 conceptos, nombres en español, inglés o ambos.
+- Avatar ilustrado con cuatro vistas, botones de giro y gesto horizontal sobre la figura. No es un modelo 3D continuo; son imágenes de cuatro perspectivas.
+- Cuatro encuadres de aprendizaje: cuerpo entero, rostro, manos y pies ampliados. Al seleccionar manos, dedos, pies o dedos de los pies se activa automáticamente la vista ampliada. Seleccionar un punto o nombre resalta la ubicación; algunos conceptos requieren cambiar de orientación automáticamente. El ombligo y las zonas íntimas se indican de manera aproximada sobre la ropa, sin exhibir anatomía íntima.
+- Sin nuevos audios, sin síntesis automática ni puntuación en este mundo. Las 139 grabaciones y la música previa se conservan.
+- Ilustración basada en las fotografías facilitadas para uso familiar. Revisar antes de distribuir públicamente la aplicación.
+- Archivo de contenido y coordenadas: `js/body.js`; arte: `assets/art/body/manu-turnaround.png`.
 
 ## Seguimiento
 
@@ -58,9 +66,9 @@ Instalar en iPhone/iPad: Safari → Compartir → Añadir a pantalla de inicio. 
 ## Estado de esta versión previa
 
 **Este ZIP es una prueba de integración, no la versión v0.3.0 final.**
-Incluye los nombres de los 13 colores, 10 figuras y números 1–20 en ambos idiomas (86 grabaciones). Los números mayores de 20 mantienen su funcionalidad visual, pero sus voces naturales están pendientes. El resto de vocabulario, instrucciones completas para los modos de preguntas y mensajes de ánimo todavía no tienen archivos naturales.
-- En modo Aprender > Colores, Aprender > Formas y Aprender > Números (1–20) se reproduce Beatriz (ES) y Belle B (EN) según el idioma seleccionado.
-- Los demás modos y categorías mantienen sus funciones visuales y estadísticas.
+Incluye 13 colores, 10 figuras, números 1–20 en ambos idiomas y 53 nombres de letras (139 grabaciones). Los números mayores de 20 mantienen su funcionalidad visual, pero sus voces naturales están pendientes. El resto de vocabulario, instrucciones completas para los modos de preguntas y mensajes de ánimo todavía no tienen archivos naturales.
+- En modo Aprender > Colores, Formas, Números (1–20) y Abecedario se reproduce Beatriz (ES) y Belle B (EN) según el idioma seleccionado.
+- En Practicar y Desafío de letras se escucha el nombre de la letra objetivo mientras la instrucción completa permanece escrita. Los demás modos conservan sus funciones visuales y estadísticas.
 - Por defecto no se habla cuando no existe MP3; para jugar usando instrucciones habladas mientras se completan las grabaciones, activar el respaldo del dispositivo en el panel parental. Puede sonar robótico.
 - No usa ElevenLabs durante el juego ni requiere clave API; solo reproduce los archivos locales precargados por el Service Worker.
 - Créditos de las voces: elevenlabs.io. Audios generados bajo plan gratuito, destinados a uso no comercial y sujetos a condiciones de atribución; el título del documento incluye elevenlabs.io.
@@ -69,4 +77,36 @@ Incluye los nombres de los 13 colores, 10 figuras y números 1–20 en ambos idi
 ## Pruebas
 
 `npm test` ejecuta pruebas del catálogo, estadísticas, UI simulada, reproducibilidad de rutas, orden de audio, pausa/cancelación, respaldo y precaché.
-Los 86 MP3 se decodificaron íntegramente mediante FFmpeg; esto no valida auditivamente cada pronunciación. El entorno no pudo iniciar Chromium (falta el ejecutable), así que las pruebas reales de navegador, audio perceptivo, instalación y offline en dispositivos quedan pendientes.
+Los 53 MP3 nuevos se decodificaron íntegramente mediante FFmpeg; esto no valida auditivamente cada pronunciación. El entorno no pudo iniciar Chromium (falta el ejecutable), así que las pruebas reales de navegador, audio perceptivo, instalación y offline en dispositivos quedan pendientes.
+
+### Preview 4: abecedario más legible
+
+- Tarjetas de letras con mayúscula y minúscula grandes, en colores distintos.
+- Tamaño adaptado a pantallas verticales y horizontales; no cambia las demás categorías.
+- CSS y módulo principal con URL de versión para evitar reutilizar el caché anterior.
+- Se conservan los 86 MP3. Las grabaciones del abecedario siguen pendientes.
+
+### Próximas etapas propuestas
+
+1. Instrucciones y refuerzos de Practicar y Desafío con audio.
+2. Animales, partes del cuerpo, medios de transporte.
+3. Objetos cotidianos, alimentos, acciones, opuestos y combinaciones de conceptos.
+
+Estas etapas todavía no están implementadas.
+
+### Preview 5
+- 53 grabaciones nuevas, 27 ES / 26 EN; costaron 1.789 créditos según el proveedor.
+- Flechas mayores, con color y relieve.
+- Felicitaciones y mensajes aleatorios sin nombres, texto y voz del dispositivo si se activa el respaldo; todavía no hay nuevos MP3 de felicitaciones.
+- Ritmo de avance configurable en el panel parental (1, 3, 5 s o manual).
+- Los 86 MP3 originales se conservan sin cambios.
+- Archivos actualizados: index.html, css/styles.css, js/app.js, js/audio.js, js/progress.js, js/voice-bank.js, data/voice-manifest.json, sw.js, package.json; carpetas nuevas assets/audio/es/letters y assets/audio/en/letters.
+
+
+### Preview 6: música de fondo
+- Pista instrumental original generada con Sound, 48 segundos, en bucle.
+- Volumen independiente desde el panel parental: 0, 6, 12 (predeterminado), 20 %.
+- El volumen se reduce al 20% del nivel elegido durante voces (incluida la pausa entre idiomas); vuelve suavemente después.
+- Comienza con la primera interacción del usuario por las restricciones de reproducción automática; se detiene al ocultar la página. No usa ElevenLabs durante el juego.
+- El MP3 se almacena con los otros activos offline. Las 139 voces anteriores no se modificaron.
+- Verificar escucha y mezcla en el dispositivo real. Las instrucciones y felicitaciones grabadas siguen pendientes.
