@@ -145,7 +145,11 @@
 .body-stage .body-pin span{pointer-events:none}
 
 /* Mundo animal: tarjetas grandes, sin controles ni textos superpuestos. */
-.tile.animal-theme{background:linear-gradient(145deg,#f6c36b,#df9941);box-shadow:0 7px 0 #b57431,0 10px 18px #946c3666}
+.tile.animal-theme {
+    background: linear-gradient(145deg, #FF7777, #E53935);
+    box-shadow: 0 7px 0 #B71C1C,
+                0 10px 18px #B71C1C40;
+}
 .worlds-grid .tile[data-id="body"]{grid-column:auto;flex-direction:column;min-height:160px}
 .tile[data-id="animals"] .tile-art{width:clamp(65px,11vw,115px);height:clamp(65px,11vw,115px);display:grid;place-items:center}
 .tile[data-id="animals"] .animal-art{height:100%;width:auto;max-width:100%;aspect-ratio:var(--animal-ratio);filter:drop-shadow(0 4px 3px #844f2a4d)}
