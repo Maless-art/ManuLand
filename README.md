@@ -1,4 +1,4 @@
-# ManuLand v0.4.0-preview.3
+# ManuLand v0.4.0-preview.4
 
 Prototipo educativo bilingüe creado para Manuelito. Aplicación web estática, sin backend, cuentas, publicidad ni dependencias de producción. Esta versión previa integra nombres de colores, formas, números 1–20 y letras con voces Beatriz y Belle B de ElevenLabs.
 
@@ -52,6 +52,12 @@ Instalar en iPhone/iPad: Safari → Compartir → Añadir a pantalla de inicio. 
 - Se resaltan las tarjetas al tocarlas; sin audio nuevo, síntesis de voz ni puntuación hasta una futura etapa.
 - Mundo Animales conserva su botón rojo; Frutas usa amarillo. El progreso previo se conserva.
 - Para ampliar, usar IDs estables y añadir referencias de atlas a `js/fruits.js` y al script de caché.
+
+## Mundo Transportes (Aprender)
+- 24 vehículos terrestres, aéreos, acuáticos y de emergencia, cuatro páginas de seis tarjetas.
+- Tres atlas 3D de ocho vehículos; nombres bilingües, resaltado al tocar, sin voces ni puntos por ahora.
+- Botón verde, menú de ocho mundos en dos filas de cuatro en pantallas horizontales amplias; en vertical, cuadrícula original.
+- IDs y grupos de hábitat/transporte estables en `js/transport.js`, preparados para futuros escenarios de práctica. No se han implementado los escenarios ni el modo de práctica de este mundo.
 
 ## Seguimiento
 
