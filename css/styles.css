@@ -207,3 +207,9 @@
 }
 /* The first instrument sheet has a near-white backdrop; integrate it with the white learning cards. */
 .instruments-world .gallery-art{mix-blend-mode:multiply}
+
+/* Atlas de deportes, lámina 3: evitar pequeños restos del vecino derecho. */
+.sports-world .gallery-card[data-id="golf"] .gallery-art,
+.sports-world .gallery-card[data-id="football"] .gallery-art {
+  clip-path: inset(0 5% 0 0);
+}
