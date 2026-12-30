@@ -11,7 +11,7 @@ test('UI state transitions with simulated DOM, audio and storage',async()=>{
  await import('../js/app.js');
  const click=(action,id)=>listeners.click({target:{closest:()=>({dataset:{action,id},classList:{contains:()=>false,remove(){},add(){}}})}});
  const change=(setting,value)=>listeners.change({target:{dataset:{setting},value}});
- assert.match(root.innerHTML,/v0.4.0-preview.2/);click('parents'); assert.match(root.innerHTML,/Voz del dispositivo para audios pendientes/); listeners.change({target:{dataset:{setting:'deviceFallback'},type:'checkbox',checked:true}});click('home');click('mode','learn');click('world','numbers');assert.match(root.innerHTML,/numbers:1/);click('learn-item','numbers:1');await new Promise(r=>setTimeout(r,950));assert.deepEqual(spoken.slice(-2).map(x=>x[1]),['es-PA','en-US']);click('next-page');assert.match(root.innerHTML,/numbers:7/);click('home');
+ assert.match(root.innerHTML,/v0.4.0-preview.3/);click('parents'); assert.match(root.innerHTML,/Voz del dispositivo para audios pendientes/); listeners.change({target:{dataset:{setting:'deviceFallback'},type:'checkbox',checked:true}});click('home');click('mode','learn');click('world','numbers');assert.match(root.innerHTML,/numbers:1/);click('learn-item','numbers:1');await new Promise(r=>setTimeout(r,950));assert.deepEqual(spoken.slice(-2).map(x=>x[1]),['es-PA','en-US']);click('next-page');assert.match(root.innerHTML,/numbers:7/);click('home');
  click('mode','practice');click('world','numbers');
  const count=()=>[...root.innerHTML.matchAll(/class="answer quiz-card/g)].length;
  assert.equal(count(),4);
@@ -51,6 +51,11 @@ test('UI state transitions with simulated DOM, audio and storage',async()=>{
  click('animal-item','cow');assert.match(root.innerHTML,/animal-selected[^>]*data-action="animal-item" data-id="cow"/);
  for(let i=0;i<6;i++)click('next-page');assert.match(root.innerHTML,/7 \/ 7/);assert.match(root.innerHTML,/Estegosaurio/);
  assert.equal(spoken.length,audioCount);assert.equal(JSON.parse(stored.get('manuland.v1')).stars,starCount);
- click('home');click('mode','practice');assert.doesNotMatch(root.innerHTML,/data-id="body"/);assert.doesNotMatch(root.innerHTML,/data-id="animals"/);
- click('home');click('mode','challenge');assert.doesNotMatch(root.innerHTML,/data-id="body"/);assert.doesNotMatch(root.innerHTML,/data-id="animals"/);
+ click('home');click('mode','learn');click('world','fruits');assert.match(root.innerHTML,/Manzana \/ Apple/);assert.match(root.innerHTML,/Piña \/ Pineapple/);
+ click('fruit-item','apple');assert.match(root.innerHTML,/animal-selected[^>]*data-action="fruit-item" data-id="apple"/);
+ click('next-page');assert.match(root.innerHTML,/Melocotón \(durazno\) \/ Peach/);
+ click('next-page');click('next-page');assert.match(root.innerHTML,/4 \/ 4/);assert.match(root.innerHTML,/Maracuyá \/ Passion fruit/);
+ assert.equal(spoken.length,audioCount);assert.equal(JSON.parse(stored.get('manuland.v1')).stars,starCount);
+ click('home');click('mode','practice');assert.doesNotMatch(root.innerHTML,/data-id="fruits"/);assert.doesNotMatch(root.innerHTML,/data-id="body"/);assert.doesNotMatch(root.innerHTML,/data-id="animals"/);
+ click('home');click('mode','challenge');assert.doesNotMatch(root.innerHTML,/data-id="body"/);assert.doesNotMatch(root.innerHTML,/data-id="fruits"/);assert.doesNotMatch(root.innerHTML,/data-id="animals"/);
 });
