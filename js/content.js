@@ -7,6 +7,8 @@ export const categories = [
  {id:'animals',es:'Animales',en:'Animals',icon:'🦁',theme:'animal-theme',learnOnly:true},
  {id:'fruits',es:'Frutas',en:'Fruits',icon:'🍎',theme:'fruit-theme',learnOnly:true},
  {id:'transport',es:'Transportes',en:'Transportation',icon:'🚂',theme:'transport-theme',learnOnly:true},
+ {id:'instruments',es:'Instrumentos',en:'Instruments',icon:'🎸',theme:'instrument-theme',learnOnly:true},
+ {id:'sports',es:'Deportes',en:'Sports',icon:'⚽',theme:'sport-theme',learnOnly:true},
  {id:'mixed',es:'Todo mezclado',en:'Mixed',icon:'🌈',theme:'green'}
 ];
 export const modes = [

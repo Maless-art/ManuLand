@@ -1,13 +1,14 @@
-import {categories,modes,loadContent} from './content.js?v=0.4.0-preview.4';
+import {categories,modes,loadContent} from './content.js?v=0.4.0-preview.5';
 import {catalog,createQuestion,simpleOption} from './engine.js';
-import {load,save,addAttempt,abandon,summarize,status} from './progress.js?v=0.4.0-preview.4';
-import {speak,stopVoice,available,hasRecording,configureMusic,unlockMusic,setMusicHidden} from './audio.js?v=0.4.0-preview.4';
-import {initialBody,rotateBody,switchBodyView,selectBody,renderBody,nearestBodyPart} from './body.js?v=0.4.0-preview.4';
-import {ANIMALS,renderAnimals,animalArt} from './animals.js?v=0.4.0-preview.4';
-import {FRUITS,renderFruits,fruitArt} from './fruits.js?v=0.4.0-preview.4';
-import {TRANSPORT,renderTransport,transportArt} from './transport.js?v=0.4.0-preview.4';
+import {load,save,addAttempt,abandon,summarize,status} from './progress.js?v=0.4.0-preview.5';
+import {speak,stopVoice,available,hasRecording,configureMusic,unlockMusic,setMusicHidden} from './audio.js?v=0.4.0-preview.5';
+import {initialBody,rotateBody,switchBodyView,selectBody,renderBody,nearestBodyPart} from './body.js?v=0.4.0-preview.5';
+import {ANIMALS,renderAnimals,animalArt} from './animals.js?v=0.4.0-preview.5';
+import {FRUITS,renderFruits,fruitArt} from './fruits.js?v=0.4.0-preview.5';
+import {TRANSPORT,renderTransport,transportArt} from './transport.js?v=0.4.0-preview.5';
+import {GALLERIES,renderGallery,galleryIcon} from './gallery.js?v=0.4.0-preview.5';
 const app=document.querySelector('#app');
-let animalSelected=null,fruitSelected=null,transportSelected=null;
+let animalSelected=null,fruitSelected=null,transportSelected=null,gallerySelected=null;
 let bodyState=initialBody(),bodySwipe=null,bodySwipeUntil=0;
 let state=load(),content,screen='home',mode='learn',category='colors',q=null,questionLang=null,round=0,feedback=null,filterLang='',filterMode='',filterCat='',installEvent=null,storageOK=true;
 let wrong=new Set(),learnPage=0,advanceTimer=null,spoken=null,feedbackMessage=null;
@@ -29,9 +30,9 @@ const title=(es,en)=>'<h1>'+esc(tr(es,en))+'</h1>';
 function header(){
  return '<header><div class="nav-left">'+(screen==='home'?'<span class="brand-small">ManuLand</span>':button('back','←',tr('Atrás','Back'))+button('home','⌂',tr('Inicio','Home')))+'</div><div class="nav-right"><span class="star-total" aria-label="Estrellas">⭐ <b>'+state.stars+'</b></span><button class="language" data-action="language" '+(screen==='play'?'disabled title="Cambia el idioma desde el menú"':'')+' aria-label="Cambiar idioma">'+({es:'🇵🇦 ES',en:'🇺🇸 EN',bi:'🌎 ES + EN'}[state.settings.lang])+'</button>'+button('sound',state.settings.sound?'🔊':'🔇',tr('Sonido','Sound'))+button('parents','⚙',tr('Padres','Parents'))+'</div></header>';
 }
-function tile(x,action){return '<button class="tile '+x.theme+'" data-action="'+action+'" data-id="'+x.id+'"><span class="tile-art" aria-hidden="true">'+(x.id==='animals'?animalArt(ANIMALS.find(a=>a.id==='lion')):x.id==='fruits'?fruitArt(FRUITS.find(f=>f.id==='apple')):x.id==='transport'?transportArt(TRANSPORT.find(v=>v.id==='train')):x.icon)+'</span><strong>'+esc(tr(x.es,x.en))+'</strong></button>'}
+function tile(x,action){return '<button class="tile '+x.theme+'" data-action="'+action+'" data-id="'+x.id+'"><span class="tile-art" aria-hidden="true">'+(x.id==='animals'?animalArt(ANIMALS.find(a=>a.id==='lion')):x.id==='fruits'?fruitArt(FRUITS.find(f=>f.id==='apple')):x.id==='transport'?transportArt(TRANSPORT.find(v=>v.id==='train')):GALLERIES[x.id]?galleryIcon(x.id):x.icon)+'</span><strong>'+esc(tr(x.es,x.en))+'</strong></button>'}
 function home(){
- return '<main class="home"><section class="hero"><div class="hero-logo" aria-label="ManuLand">'+[...'ManuLand'].map((l,i)=>'<span style="--i:'+i+'">'+l+'</span>').join('')+'</div><p>'+esc(tr('¡Aprendamos jugando!','Let’s learn through play!'))+'</p></section><section class="tiles modes">'+modes.map(m=>tile(m,'mode')).join('')+'</section><div class="home-footer"><button class="secondary" data-action="install">📲 '+esc(tr('Instalar juego','Install game'))+'</button><span class="version">v0.4.0-preview.4</span></div></main>';
+ return '<main class="home"><section class="hero"><div class="hero-logo" aria-label="ManuLand">'+[...'ManuLand'].map((l,i)=>'<span style="--i:'+i+'">'+l+'</span>').join('')+'</div><p>'+esc(tr('¡Aprendamos jugando!','Let’s learn through play!'))+'</p></section><section class="tiles modes">'+modes.map(m=>tile(m,'mode')).join('')+'</section><div class="home-footer"><button class="secondary" data-action="install">📲 '+esc(tr('Instalar juego','Install game'))+'</button><span class="version">v0.4.0-preview.5</span></div></main>';
 }
 function worlds(){return '<main class="worlds">'+title('Elige un mundo','Choose a world')+'<section class="tiles worlds-grid">'+categories.filter(c=>mode==='learn'?c.id!=='mixed':!c.learnOnly).map(c=>tile(c,'world')).join('')+'</section></main>'}
 function graphic(o){
@@ -42,6 +43,7 @@ function graphic(o){
  return '<span class="shape '+(o.type==='color'?'swatch':esc(o.shape))+'" style="'+style+'" aria-hidden="true"></span>';
 }
 function learning(){
+ if(GALLERIES[category])return renderGallery(category,learnPage,state.settings.lang,gallerySelected);
  if(category==='transport')return renderTransport(learnPage,state.settings.lang,transportSelected);
  if(category==='fruits')return renderFruits(learnPage,state.settings.lang,fruitSelected);
  if(category==='animals')return renderAnimals(learnPage,state.settings.lang,animalSelected);
@@ -97,13 +99,14 @@ app.addEventListener('click',e=>{
  }
  if(a==='sound'){state.settings.sound=!state.settings.sound;persist();stopVoice();render();if(screen==='play'&&feedback==='correct'){clearTimeout(advanceTimer);say(feedbackMessage,scheduleAdvance)}else if(state.settings.sound&&spoken)say(spoken);return}
  if(a==='mode'){mode=id;go('worlds');return}
- if(a==='world'){const world=categories.find(c=>c.id===id);if(!world||(world.learnOnly&&mode!=='learn'))return;category=id;learnPage=0;animalSelected=null;fruitSelected=null;transportSelected=null;round=0;bodyState=initialBody();if(mode==='learn')go('learn');else{leave();newQuestion()}return}
+ if(a==='world'){const world=categories.find(c=>c.id===id);if(!world||(world.learnOnly&&mode!=='learn'))return;category=id;learnPage=0;animalSelected=null;fruitSelected=null;transportSelected=null;gallerySelected=null;round=0;bodyState=initialBody();if(mode==='learn')go('learn');else{leave();newQuestion()}return}
  if(screen==='learn'&&category==='body'){if(a==='body-rotate'){bodyState=rotateBody(bodyState,Number(id));render();return}if(a==='body-part'){if(e.detail>0&&b.closest?.('[data-body-stage]'))return;if(Date.now()<bodySwipeUntil)return;bodyState=selectBody(bodyState,id);render();return}if(a==='body-view'){bodyState=switchBodyView(bodyState,id);render();return}}
  if(a==='fruit-item'&&screen==='learn'&&category==='fruits'&&FRUITS.some(x=>x.id===id)){fruitSelected=id;render();return}
+ if(a==='gallery-item'&&screen==='learn'&&GALLERIES[category]?.items.some(x=>x.id===id)){gallerySelected=id;render();return}
  if(a==='transport-item'&&screen==='learn'&&category==='transport'&&TRANSPORT.some(x=>x.id===id)){transportSelected=id;render();return}
  if(a==='animal-item'&&screen==='learn'&&category==='animals'&&ANIMALS.some(x=>x.id===id)){animalSelected=id;render();return}
  if(a==='learn-item'){const x=catalog(content,state.settings.max,state.settings.lang).find(x=>x.key===id);if(x){say(learningVoice(x));b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}return}
- if(a==='prev'||a==='next-page'){if(b.classList.contains('inactive'))return;learnPage+=a==='prev'?-1:1;animalSelected=null;fruitSelected=null;transportSelected=null;stopVoice();render();return}
+ if(a==='prev'||a==='next-page'){if(b.classList.contains('inactive'))return;learnPage+=a==='prev'?-1:1;animalSelected=null;fruitSelected=null;transportSelected=null;gallerySelected=null;stopVoice();render();return}
  if(a==='repeat'){if(q&&feedback!=='correct')say(questionVoice());return}
  if(a==='answer'&&q&&feedback!=='correct'){
   const correct=id===q.answer;if(!addAttempt(state,q,correct))return;
