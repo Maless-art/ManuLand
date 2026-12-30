@@ -17,7 +17,7 @@ test('exact phrase only, with normalization; never cuts or concatenates',()=>{
 test('all 86 unique color, shape and number files and correct language paths',()=>{
  const urls=new Set();
  for(const lang of ['es','en']){
-  assert.equal(Object.keys(voiceBank[lang]).length,43);
+  assert.equal(Object.keys(voiceBank[lang]).length,lang==='es'?70:69);
   for(const [category,items] of Object.entries({colors,shapes,numbers}))for(const c of items){
    const clip=resolveClip(c[lang],voiceBank[lang]);
    assert.equal(clip.url,'./assets/audio/'+lang+'/'+category+'/'+c.id+'.mp3');
@@ -26,6 +26,18 @@ test('all 86 unique color, shape and number files and correct language paths',()
   }
  }
  assert.equal(urls.size,86);
+});
+test('53 alphabet recordings, all correct names and languages',()=>{
+ const letters=JSON.parse(fs.readFileSync(new URL('../data/letters.json',import.meta.url)));
+ const urls=new Set();
+ for(const c of letters)for(const lang of c.spanishOnly?['es']:['es','en']){
+  const clip=resolveClip(lang==='es'?'Letra '+c.es:'Letter '+c.letter,voiceBank[lang]);
+  assert.equal(clip.url,'./assets/audio/'+lang+'/letters/'+(c.letter==='Ñ'?'enye':c.letter.toLowerCase())+'.mp3');
+  assert.ok(fs.statSync(new URL('../'+clip.url.slice(2),import.meta.url)).size>1000);
+  assert.ok(clip.generation_id); urls.add(clip.url);
+ }
+ assert.equal(urls.size,53);
+ assert.equal(resolveClip('Letter Ñ',voiceBank.en),null);
 });
 test('full file playback in ES/EN, measured gap, cancellation and optional fallback',async()=>{
  const played=[],spoken=[],fetched=[];let timer;
@@ -55,4 +67,11 @@ test('full file playback in ES/EN, measured gap, cancellation and optional fallb
  await new Promise(resolve=>speak({es:'veinte',en:'twenty'},'bi',true,resolve));
  assert.deepEqual(played.map(x=>x.url),['./assets/audio/es/numbers/20.mp3','./assets/audio/en/numbers/20.mp3']);
  assert.deepEqual(played.map(x=>x.args),[[0],[0]]);
+ played.length=0;
+ await new Promise(resolve=>speak({es:'Letra a',en:'Letter A'},'bi',true,resolve));
+ assert.deepEqual(played.map(x=>x.url),['./assets/audio/es/letters/a.mp3','./assets/audio/en/letters/a.mp3']);
+ assert.ok(played[1].at-played[0].at>=LANGUAGE_PAUSE_MS-20);
+ played.length=0;
+ await new Promise(resolve=>speak({es:'Letra eñe',en:''},'bi',true,resolve,{deviceFallback:true}));
+ assert.deepEqual(played.map(x=>x.url),['./assets/audio/es/letters/enye.mp3']);
 });
